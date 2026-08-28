@@ -88,79 +88,115 @@ export default function SimulatorPage() {
   };
 
   return (
-    <div className="flex-grow p-md md:p-xl space-y-xl max-w-container-max mx-auto overflow-y-auto h-full">
-      <div className="border-b border-surface-variant/30 pb-md">
-        <h2 className="text-2xl font-bold text-on-background flex items-center gap-xs">
-          <span className="material-symbols-outlined text-primary text-2xl">monitoring</span>
-          Career Time Machine
-        </h2>
-        <p className="text-on-surface-variant text-sm mt-xs">
-          Run "What If?" simulations on your learning roadmap. Predict salary growth, matching job prospects, and milestones.
-        </p>
+    <div className="flex-grow p-4 md:p-8 space-y-6 max-w-7xl mx-auto overflow-y-auto h-full">
+      <div className="border-b border-slate-200/80 dark:border-zinc-800 pb-4">
+        <div className="flex items-center gap-2.5">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white shadow-xs">
+            <span className="material-symbols-outlined text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>monitoring</span>
+          </div>
+          <div>
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white font-heading">
+              Career Time Machine Simulator
+            </h2>
+            <p className="text-slate-500 dark:text-zinc-400 text-xs">
+              Simulate "What If?" scenarios on your study timeframe, predict salary jumps (₹ LPA), and preview job qualification milestones.
+            </p>
+          </div>
+        </div>
       </div>
 
-      {/* Input Box */}
-      <div className="glass-panel border border-outline-variant/30 rounded-xl p-lg bg-gradient-to-r from-surface to-surface-container-low">
-        <form onSubmit={handleSimulate} className="flex flex-col gap-sm">
-          <label className="font-bold text-sm text-on-surface">Enter your study timeframe and target conditions</label>
+      {/* Input Box & Presets */}
+      <div className="glass-panel dark:bg-zinc-900 dark:border-zinc-800 rounded-2xl p-6 shadow-xs border border-slate-200/80">
+        <form onSubmit={handleSimulate} className="flex flex-col gap-3">
+          <div className="flex items-center justify-between">
+            <label className="font-bold text-xs uppercase tracking-wider text-slate-500 dark:text-zinc-400">Define Simulation Scenario</label>
+            <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
+              Monte Carlo Model
+            </span>
+          </div>
+
+          {/* Quick Scenario Chips */}
+          <div className="flex flex-wrap gap-1.5 mb-1">
+            {[
+              "Study 15 hours/week for 6 months focusing on Full-Stack Next.js and Node APIs",
+              "Dedicate 25 hours/week to Machine Learning, PyTorch and MLOps deployments",
+              "Study 8 hours/week on DevOps, Docker, Kubernetes and AWS Cloud Practitioner"
+            ].map((chip, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => setScenario(chip)}
+                className="text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-slate-700 dark:text-zinc-300 hover:text-emerald-700 dark:hover:text-emerald-400 border border-slate-200 dark:border-zinc-700 transition cursor-pointer"
+              >
+                + {chip.slice(0, 48)}...
+              </button>
+            ))}
+          </div>
+
           <textarea
-            className="w-full h-24 rounded-lg border border-outline-variant bg-white focus:ring-2 focus:ring-primary focus:border-transparent font-medium resize-none p-md placeholder:text-outline"
+            className="w-full h-24 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white/70 dark:bg-zinc-800/80 focus:bg-white dark:focus:bg-zinc-800 focus:ring-2 focus:ring-emerald-500 focus:border-transparent text-xs p-3 text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 resize-none transition"
             placeholder="E.g., 'I want to study 15 hours/week for 9 months and focus heavily on Machine Learning Ops...'"
             value={scenario}
             onChange={(e) => setScenario(e.target.value)}
           />
-          <div className="flex justify-end mt-xs">
+          <div className="flex justify-end">
             <button
               type="submit"
               disabled={loading || !scenario.trim()}
-              className="bg-primary text-on-primary hover:bg-primary/95 hover:scale-102 font-bold text-sm px-lg py-2.5 rounded-lg flex items-center gap-xs shadow-md shadow-primary/10 disabled:opacity-50"
+              className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-5 py-2.5 rounded-xl flex items-center gap-2 shadow-xs disabled:opacity-50 transition cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[18px]">auto_awesome</span>
-              {loading ? 'Running Simulation...' : 'Simulate Projections'}
+              <span className="material-symbols-outlined text-sm">auto_awesome</span>
+              {loading ? 'Running AI Simulation...' : 'Generate Career Projection'}
             </button>
           </div>
         </form>
       </div>
 
       {error && (
-        <div className="p-sm bg-error-container/20 border border-error/30 text-error rounded-lg text-sm font-semibold">
+        <div className="p-4 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 rounded-xl text-xs font-semibold">
           {error}
         </div>
       )}
 
       {/* Simulation Output */}
       {result && (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-md md:gap-lg animate-in fade-in zoom-in-98 duration-300">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 animate-fade-in">
           
           {/* Salary Projections Line Chart */}
-          <div className="glass-panel border border-outline-variant/30 rounded-xl p-lg flex flex-col h-[400px]">
-            <h3 className="text-base font-bold text-on-surface mb-md flex items-center gap-xs">
-              <span className="material-symbols-outlined text-primary text-xl">trending_up</span>
-              Projected Salary Growth
-            </h3>
+          <div className="glass-panel dark:bg-zinc-900 dark:border-zinc-800 border border-slate-200/80 rounded-2xl p-6 flex flex-col h-[400px] shadow-xs">
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2 font-heading">
+                <span className="material-symbols-outlined text-emerald-600 dark:text-emerald-400 text-xl">trending_up</span>
+                Projected Compensation (₹ LPA)
+              </h3>
+              <span className="text-xs text-slate-400 dark:text-zinc-500">Market Baseline vs You</span>
+            </div>
             <div className="flex-1 relative min-h-[300px]">
               <Line data={chartData} options={chartOptions} />
             </div>
           </div>
 
           {/* Job Prospects Matching */}
-          <div className="glass-panel border border-outline-variant/30 rounded-xl p-lg flex flex-col">
-            <h3 className="text-base font-bold text-on-surface mb-md flex items-center gap-xs">
-              <span className="material-symbols-outlined text-primary text-xl">work</span>
-              Matched Job Prospects
-            </h3>
-            <div className="space-y-sm flex-grow overflow-y-auto">
+          <div className="glass-panel dark:bg-zinc-900 dark:border-zinc-800 border border-slate-200/80 rounded-2xl p-6 flex flex-col shadow-xs">
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2 font-heading">
+                <span className="material-symbols-outlined text-blue-600 dark:text-blue-400 text-xl">work</span>
+                Matched Target Roles
+              </h3>
+              <span className="text-xs text-slate-400 dark:text-zinc-500">Placement Probability</span>
+            </div>
+            <div className="space-y-2.5 flex-grow overflow-y-auto">
               {result.jobProspects.map((job, idx) => (
-                <div key={idx} className="p-md rounded-lg border border-outline-variant/20 bg-surface/50 flex items-center justify-between gap-md">
+                <div key={idx} className="p-3.5 rounded-xl border border-slate-200/70 dark:border-zinc-800 bg-white/60 dark:bg-zinc-800/50 flex items-center justify-between gap-3 hover-lift">
                   <div>
-                    <h4 className="font-bold text-sm text-on-surface">{job.title}</h4>
-                    <p className="text-xs text-on-surface-variant font-semibold">Salary Range: {job.salary} | Growth Rate: +{job.growthRate}%</p>
+                    <h4 className="font-bold text-xs text-slate-900 dark:text-white">{job.title}</h4>
+                    <p className="text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5">Salary Band: <strong className="text-slate-700 dark:text-zinc-300">{job.salary}</strong> | Growth: +{job.growthRate}%</p>
                   </div>
                   <div className="text-right shrink-0">
-                    <div className="text-xs bg-primary/10 text-primary font-bold px-2 py-0.5 rounded-full inline-block mb-xs">
+                    <div className="text-xs bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-bold px-2 py-0.5 rounded-full inline-block border border-emerald-200 dark:border-emerald-800">
                       {job.matchScore}% Match
                     </div>
-                    <div className="text-[10px] text-outline font-bold">Demand: {job.demand}</div>
+                    <div className="text-[10px] text-slate-400 dark:text-zinc-500 font-medium mt-0.5">Demand: {job.demand}</div>
                   </div>
                 </div>
               ))}
@@ -168,24 +204,29 @@ export default function SimulatorPage() {
           </div>
 
           {/* Milestones Timeline */}
-          <div className="glass-panel border border-outline-variant/30 rounded-xl p-lg col-span-1 lg:col-span-2">
-            <h3 className="text-base font-bold text-on-surface mb-md flex items-center gap-xs">
-              <span className="material-symbols-outlined text-primary text-xl">timeline</span>
+          <div className="glass-panel dark:bg-zinc-900 dark:border-zinc-800 border border-slate-200/80 rounded-2xl p-6 col-span-1 lg:col-span-2 shadow-xs">
+            <h3 className="text-base font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2 font-heading">
+              <span className="material-symbols-outlined text-purple-600 dark:text-purple-400 text-xl">timeline</span>
               Simulated Skill Milestones Timeline
             </h3>
-            <div className="relative pl-6 space-y-md border-l border-dashed border-outline-variant/30 ml-4">
+            <div className="relative pl-6 space-y-4 border-l border-slate-200 dark:border-zinc-800 ml-4">
               {result.timeline.map((month) => (
                 <div key={month.month} className="relative">
                   {/* Circle node */}
-                  <div className="absolute -left-[31px] top-1.5 w-4.5 h-4.5 rounded-full bg-primary border-2 border-white shadow-sm flex items-center justify-center"></div>
-                  <div>
-                    <h4 className="font-bold text-sm text-on-surface">Month {month.month}: {month.description}</h4>
-                    <div className="text-xs text-on-surface-variant font-semibold mt-xs">Projected Competency Level: {month.skillLevel}%</div>
+                  <div className="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-emerald-600 border-2 border-white dark:border-zinc-900 shadow-xs flex items-center justify-center"></div>
+                  <div className="p-3 rounded-xl bg-slate-50 dark:bg-zinc-800/50 border border-slate-200/60 dark:border-zinc-700/60">
+                    <div className="flex items-center justify-between">
+                      <h4 className="font-bold text-xs text-slate-900 dark:text-white">Month {month.month}: {month.description}</h4>
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
+                        {month.skillLevel}% Competency
+                      </span>
+                    </div>
                     {month.milestones && month.milestones.length > 0 && (
-                      <div className="flex flex-wrap gap-xs mt-sm">
+                      <div className="flex flex-wrap gap-1 mt-2">
                         {month.milestones.map((m, mIdx) => (
-                          <span key={mIdx} className="px-sm py-0.5 bg-primary-container/10 border border-primary/20 rounded text-[10px] font-bold text-primary">
-                            ✓ {m}
+                          <span key={mIdx} className="px-2 py-0.5 bg-white dark:bg-zinc-750 border border-slate-200 dark:border-zinc-700 rounded-md text-[10px] font-semibold text-slate-700 dark:text-zinc-300 flex items-center gap-1">
+                            <span className="material-symbols-outlined text-[11px] text-emerald-600">check</span>
+                            {m}
                           </span>
                         ))}
                       </div>

@@ -32,6 +32,29 @@ export default function LoginPage() {
     }
   };
 
+  const handleQuickLogin = async (demoEmail, demoPassword) => {
+    setEmail(demoEmail);
+    setPassword(demoPassword);
+    setLoading(true);
+    setError('');
+
+    try {
+      const res = await API.login(demoEmail, demoPassword);
+      const authData = res.data;
+      API.setSession(authData.token, authData.user, authData.profile, authData.refreshToken);
+      
+      if (authData.profile && authData.profile.onboardingComplete) {
+        navigate('/dashboard');
+      } else {
+        navigate('/onboarding');
+      }
+    } catch (err) {
+      setError(err.message || 'Login failed. Please check your credentials.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-md relative overflow-y-auto">
       {/* Background decorations */}
@@ -95,6 +118,49 @@ export default function LoginPage() {
               {loading ? 'Logging in...' : 'Log In'}
             </button>
           </form>
+
+          {/* Quick Demo Access / Dummy Accounts */}
+          <div className="mt-6 p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                <span className="material-symbols-outlined text-sm text-primary">key</span>
+                Demo / Dummy Accounts
+              </span>
+              <span className="text-[11px] text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full font-medium border border-emerald-200">
+                1-Click Quick Login
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={() => handleQuickLogin('demo@learnwise.com', 'password123')}
+                disabled={loading}
+                className="flex flex-col text-left p-2.5 rounded-lg border border-primary/20 bg-primary/5 hover:bg-primary/10 hover:border-primary/40 transition text-xs group cursor-pointer"
+              >
+                <div className="flex items-center justify-between font-semibold text-primary mb-1">
+                  <span>🎓 Student Demo</span>
+                  <span className="material-symbols-outlined text-sm group-hover:translate-x-0.5 transition-transform">login</span>
+                </div>
+                <div className="text-slate-600 font-mono text-[11px]">demo@learnwise.com</div>
+                <div className="text-slate-400 font-mono text-[10px]">pass: password123</div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleQuickLogin('admin@learnwise.com', 'admin12345')}
+                disabled={loading}
+                className="flex flex-col text-left p-2.5 rounded-lg border border-purple-200 bg-purple-50 hover:bg-purple-100 hover:border-purple-300 transition text-xs group cursor-pointer"
+              >
+                <div className="flex items-center justify-between font-semibold text-purple-700 mb-1">
+                  <span>🛡️ Admin Demo</span>
+                  <span className="material-symbols-outlined text-sm group-hover:translate-x-0.5 transition-transform">login</span>
+                </div>
+                <div className="text-slate-600 font-mono text-[11px]">admin@learnwise.com</div>
+                <div className="text-slate-400 font-mono text-[10px]">pass: admin12345</div>
+              </button>
+            </div>
+          </div>
 
           <div className="mt-lg pt-md border-t border-surface-variant/30 text-center">
             <p className="text-sm text-on-surface-variant">

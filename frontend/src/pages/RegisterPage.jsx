@@ -90,8 +90,9 @@ export default function RegisterPage() {
                 id="password" 
                 type="password" 
                 required
+                minLength={8}
                 className="w-full rounded-lg border border-outline-variant bg-surface px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
-                placeholder="Min 6 characters"
+                placeholder="Min 8 characters"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />

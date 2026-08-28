@@ -24,36 +24,38 @@ export default function LandingPage() {
   };
 
   return (
-    <div className="bg-background text-on-background font-body-md min-h-screen flex flex-col relative overflow-x-hidden">
+    <div className="bg-slate-50 dark:bg-zinc-950 text-slate-800 dark:text-zinc-100 font-sans min-h-screen flex flex-col relative overflow-x-hidden transition-colors duration-200">
       {/* Background decorations */}
-      <div className="absolute top-10 left-10 w-64 h-64 bg-primary-container/10 rounded-full mix-blend-multiply filter blur-3xl opacity-70 pointer-events-none"></div>
-      <div className="absolute top-10 right-10 w-64 h-64 bg-secondary-container/10 rounded-full mix-blend-multiply filter blur-3xl opacity-70 pointer-events-none"></div>
-      <div className="absolute bottom-20 left-20 w-64 h-64 bg-tertiary-container/10 rounded-full mix-blend-multiply filter blur-3xl opacity-70 pointer-events-none"></div>
+      <div className="absolute top-10 left-1/4 w-96 h-96 bg-emerald-400/10 dark:bg-emerald-500/5 rounded-full filter blur-3xl pointer-events-none"></div>
+      <div className="absolute top-20 right-1/4 w-96 h-96 bg-blue-400/10 dark:bg-blue-500/5 rounded-full filter blur-3xl pointer-events-none"></div>
 
       {/* Header */}
-      <header className="bg-white/80 dark:bg-inverse-surface/80 backdrop-blur-xl shadow-md sticky top-0 z-40 transition-colors duration-200">
-        <div className="flex justify-between items-center w-full px-gutter h-16 max-w-container-max mx-auto">
-          <div onClick={() => navigate('/')} className="flex items-center gap-sm cursor-pointer scale-102 active:scale-98 transition-transform">
-            <span className="material-symbols-outlined text-primary-container text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>psychiatry</span>
-            <span className="text-2xl font-headline-md font-bold text-primary">LearnWise AI</span>
+      <header className="bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl shadow-xs border-b border-slate-200/80 dark:border-zinc-800 sticky top-0 z-40 transition-colors duration-200">
+        <div className="flex justify-between items-center w-full px-4 md:px-8 h-16 max-w-7xl mx-auto">
+          <div onClick={() => navigate('/')} className="flex items-center gap-2.5 cursor-pointer">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-emerald-400 flex items-center justify-center text-white shadow-md shadow-emerald-500/20">
+              <span className="material-symbols-outlined text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>psychiatry</span>
+            </div>
+            <span className="text-xl font-bold text-slate-900 dark:text-white font-heading">LearnWise <span className="text-emerald-600 dark:text-emerald-400">AI</span></span>
           </div>
-          <div className="flex items-center gap-sm">
+          
+          <div className="flex items-center gap-2">
             {loggedIn ? (
               <>
-                <button onClick={() => navigate('/dashboard')} className="text-label-md font-semibold bg-primary text-on-primary px-4 py-2 rounded-full hover:opacity-90 transition">
-                  Dashboard
+                <button onClick={() => navigate('/dashboard')} className="text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-xl shadow-xs transition cursor-pointer">
+                  Open Dashboard
                 </button>
-                <button onClick={handleLogout} className="text-label-md font-semibold text-on-surface-variant px-sm hover:underline ml-sm">
+                <button onClick={handleLogout} className="text-xs font-semibold text-slate-500 hover:text-slate-700 dark:text-zinc-400 dark:hover:text-zinc-200 px-3 py-2 cursor-pointer">
                   Log out
                 </button>
               </>
             ) : (
               <>
-                <button onClick={() => navigate('/login')} className="text-label-md font-semibold text-primary px-sm hover:underline">
+                <button onClick={() => navigate('/login')} className="text-sm font-semibold text-slate-700 dark:text-zinc-300 hover:text-emerald-600 dark:hover:text-emerald-400 px-3 py-2 transition cursor-pointer">
                   Log in
                 </button>
-                <button onClick={() => navigate('/register')} className="text-label-md font-semibold bg-primary text-on-primary px-4 py-2 rounded-full hover:opacity-90 transition">
-                  Sign up
+                <button onClick={() => navigate('/register')} className="text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-xl shadow-xs transition cursor-pointer">
+                  Sign up Free
                 </button>
               </>
             )}
@@ -63,26 +65,31 @@ export default function LandingPage() {
 
       {/* Hero Section */}
       <main className="flex-grow flex flex-col justify-center items-center">
-        <section className="relative w-full py-24 md:py-32 flex flex-col items-center justify-center hero-gradient border-b border-surface-variant/40">
-          <div className="relative z-10 max-w-container-max mx-auto px-gutter text-center flex flex-col items-center">
-            <span className="inline-block py-1 px-3 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-sm mb-6 border border-outline-variant/50 shadow-sm">
-              Intelligent Mentorship
-            </span>
-            <h1 className="font-display-lg text-4xl md:text-6xl text-on-background mb-6 max-w-4xl font-bold leading-tight">
-              AI-Powered <span className="text-primary">Learning Mentor</span>
+        <section className="relative w-full py-20 md:py-28 flex flex-col items-center justify-center hero-gradient border-b border-slate-200/60 dark:border-zinc-800">
+          <div className="relative z-10 max-w-5xl mx-auto px-4 text-center flex flex-col items-center">
+            
+            <div className="inline-flex items-center gap-2 py-1 px-3.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-bold mb-6 border border-emerald-200/80 dark:border-emerald-800 shadow-2xs">
+              <span className="material-symbols-outlined text-sm">auto_awesome</span>
+              Intelligent Adaptive Career Mentorship
+            </div>
+
+            <h1 className="text-4xl md:text-6xl text-slate-900 dark:text-white mb-6 max-w-4xl font-extrabold leading-tight font-heading tracking-tight">
+              Master Any Tech Role With <span className="bg-gradient-to-r from-emerald-600 via-teal-500 to-blue-600 bg-clip-text text-transparent">Clinical Precision</span>
             </h1>
-            <p className="font-body-lg text-lg text-on-surface-variant mb-10 max-w-2xl">
-              Tell us what you want to become, and we'll build your personalised learning path. Clinical precision meets empathetic guidance.
+
+            <p className="text-base md:text-lg text-slate-600 dark:text-zinc-300 mb-8 max-w-2xl leading-relaxed">
+              Tell us your target career goal. We analyze real job market requirements, diagnose your skill gaps, and build your personalized learning path.
             </p>
+
             {/* Search Input Group */}
-            <div className="w-full max-w-2xl relative">
-              <div className="flex flex-col sm:flex-row shadow-lg shadow-primary/10 rounded-xl overflow-hidden bg-white/70 border border-outline-variant/30 focus-within:ring-2 focus-within:ring-primary-container focus-within:border-primary-container transition-all duration-300 glass-card">
+            <div className="w-full max-w-2xl relative mb-4">
+              <div className="flex flex-col sm:flex-row shadow-lg shadow-emerald-600/5 rounded-2xl overflow-hidden bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 focus-within:ring-2 focus-within:ring-emerald-500 focus-within:border-emerald-500 transition-all duration-300">
                 <div className="flex-grow flex items-center px-4 py-3 sm:py-0">
-                  <span className="material-symbols-outlined text-outline mr-3">search</span>
+                  <span className="material-symbols-outlined text-slate-400 mr-2.5 text-xl">search</span>
                   <input 
-                    className="w-full bg-transparent border-none outline-none text-body-md font-body-md text-on-background placeholder:text-outline-variant focus:ring-0 py-3" 
+                    className="w-full bg-transparent border-none outline-none text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:ring-0 py-3" 
                     id="hero-goal-input" 
-                    placeholder="I want to become a Data Scientist..." 
+                    placeholder="e.g. I want to become a Full-Stack Developer..." 
                     type="text"
                     value={goal}
                     onChange={(e) => setGoal(e.target.value)}
@@ -91,69 +98,88 @@ export default function LandingPage() {
                 </div>
                 <button 
                   onClick={handleStart}
-                  className="bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container transition-colors duration-200 font-semibold px-8 py-4 flex items-center justify-center hover:scale-102 active:scale-95"
+                  className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-7 py-3.5 flex items-center justify-center gap-2 transition cursor-pointer text-sm shadow-xs"
                 >
-                  Get Started
-                  <span className="material-symbols-outlined ml-2 text-[18px]">arrow_forward</span>
+                  Get Roadmap
+                  <span className="material-symbols-outlined text-sm">arrow_forward</span>
                 </button>
               </div>
-              <p className="text-xs text-outline mt-3 text-left pl-4 font-medium">
-                Try: "UX Designer", "Python Developer", "Product Manager"
-              </p>
+
+              {/* Sample Target Roles Pills */}
+              <div className="flex flex-wrap items-center justify-center gap-2 mt-4 text-xs text-slate-500 dark:text-zinc-400">
+                <span>Popular Roles:</span>
+                {[
+                  "Full-Stack Developer",
+                  "AI/ML Engineer",
+                  "DevOps Engineer",
+                  "Data Scientist",
+                  "Cloud Architect"
+                ].map((role, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => { setGoal(`I want to become a ${role}`); }}
+                    className="px-2.5 py-1 rounded-lg bg-white dark:bg-zinc-850 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-slate-700 dark:text-zinc-300 hover:text-emerald-700 dark:hover:text-emerald-400 border border-slate-200/80 dark:border-zinc-700 transition cursor-pointer shadow-2xs"
+                  >
+                    {role}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </section>
 
         {/* Features Grid */}
-        <section className="py-20 bg-surface w-full px-gutter">
-          <div className="max-w-container-max mx-auto">
+        <section className="py-20 bg-slate-50 dark:bg-zinc-950 w-full px-4 md:px-8">
+          <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16">
-              <h2 className="text-3xl font-bold text-on-background mb-4">Your Pathway to Mastery</h2>
-              <p className="text-on-surface-variant max-w-2xl mx-auto">Our adaptive system deconstructs your goals into achievable milestones, adjusting dynamically as you learn.</p>
+              <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Core Capabilities</span>
+              <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white mt-1 mb-3 font-heading">Engineered for Maximum Retention & Speed</h2>
+              <p className="text-slate-600 dark:text-zinc-400 text-sm max-w-2xl mx-auto">Our adaptive intelligence recalibrates continuously based on your learning speed, quizzes, and project execution.</p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-md md:gap-lg">
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
               {/* Card 1 */}
-              <div className="bg-white border border-surface-variant rounded-xl p-6 shadow-md hover:-translate-y-1 hover:shadow-lg transition-all duration-300 group flex flex-col h-full relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-primary-container/5 rounded-bl-full -z-10 group-hover:scale-110 transition-transform duration-500"></div>
-                <div className="w-12 h-12 bg-surface-container flex items-center justify-center rounded-lg mb-6 text-primary group-hover:bg-primary-container group-hover:text-on-primary transition-colors duration-300">
-                  <span className="material-symbols-outlined text-[28px]" style={{ fontVariationSettings: "'FILL' 1" }}>route</span>
+              <div className="glass-panel dark:bg-zinc-900 dark:border-zinc-800 rounded-2xl p-6 hover-lift flex flex-col h-full relative overflow-hidden">
+                <div className="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-5 border border-emerald-100 dark:border-emerald-900">
+                  <span className="material-symbols-outlined text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>route</span>
                 </div>
-                <h3 className="text-xl font-bold text-on-background mb-3">Backward Learning</h3>
-                <p className="text-on-surface-variant flex-grow">
-                  Start from your ultimate goal and work backwards. We identify the exact foundational skills required to reach your destination efficiently.
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2 font-heading">Backward Planning</h3>
+                <p className="text-slate-600 dark:text-zinc-400 text-xs leading-relaxed flex-grow">
+                  Reverse-engineer your dream job. We break down enterprise job descriptions into concrete, sequenced weekly learning milestones.
                 </p>
               </div>
+
               {/* Card 2 */}
-              <div className="bg-white border border-surface-variant rounded-xl p-6 shadow-md hover:-translate-y-1 hover:shadow-lg transition-all duration-300 group flex flex-col h-full relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-secondary-container/5 rounded-bl-full -z-10 group-hover:scale-110 transition-transform duration-500"></div>
-                <div className="w-12 h-12 bg-surface-container flex items-center justify-center rounded-lg mb-6 text-secondary group-hover:bg-secondary-container group-hover:text-on-secondary transition-colors duration-300">
-                  <span className="material-symbols-outlined text-[28px]" style={{ fontVariationSettings: "'FILL' 1" }}>alt_route</span>
+              <div className="glass-panel dark:bg-zinc-900 dark:border-zinc-800 rounded-2xl p-6 hover-lift flex flex-col h-full relative overflow-hidden">
+                <div className="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-5 border border-blue-100 dark:border-blue-900">
+                  <span className="material-symbols-outlined text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>medical_services</span>
                 </div>
-                <h3 className="text-xl font-bold text-on-background mb-3">Adaptive Roadmap</h3>
-                <p className="text-on-surface-variant flex-grow">
-                  Learning isn't linear. Your roadmap recalibrates based on your progress, pacing, and comprehension levels in real-time.
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2 font-heading">Learning Doctor</h3>
+                <p className="text-slate-600 dark:text-zinc-400 text-xs leading-relaxed flex-grow">
+                  Identify exact root causes of confusion. Get targeted remedial modules, code walkthroughs, and error pattern tracking.
                 </p>
               </div>
+
               {/* Card 3 */}
-              <div className="bg-white border border-surface-variant rounded-xl p-6 shadow-md hover:-translate-y-1 hover:shadow-lg transition-all duration-300 group flex flex-col h-full relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-tertiary-container/5 rounded-bl-full -z-10 group-hover:scale-110 transition-transform duration-500"></div>
-                <div className="w-12 h-12 bg-surface-container flex items-center justify-center rounded-lg mb-6 text-tertiary group-hover:bg-tertiary-container group-hover:text-on-tertiary transition-colors duration-300">
-                  <span className="material-symbols-outlined text-[28px]" style={{ fontVariationSettings: "'FILL' 1" }}>hub</span>
+              <div className="glass-panel dark:bg-zinc-900 dark:border-zinc-800 rounded-2xl p-6 hover-lift flex flex-col h-full relative overflow-hidden">
+                <div className="w-12 h-12 rounded-xl bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center mb-5 border border-purple-100 dark:border-purple-900">
+                  <span className="material-symbols-outlined text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>hub</span>
                 </div>
-                <h3 className="text-xl font-bold text-on-background mb-3">Skill Graph</h3>
-                <p className="text-on-surface-variant flex-grow">
-                  Visualize your knowledge in an interactive map. See how concepts connect and identify gaps before they become obstacles.
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2 font-heading">Interactive Skill Graph</h3>
+                <p className="text-slate-600 dark:text-zinc-400 text-xs leading-relaxed flex-grow">
+                  Navigate a multi-tier dependency web of foundational, core, and advanced topics. Unlock new capabilities systematically.
                 </p>
               </div>
+
               {/* Card 4 */}
-              <div className="bg-white border border-surface-variant rounded-xl p-6 shadow-md hover:-translate-y-1 hover:shadow-lg transition-all duration-300 group flex flex-col h-full relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-primary-fixed-dim/10 rounded-bl-full -z-10 group-hover:scale-110 transition-transform duration-500"></div>
-                <div className="w-12 h-12 bg-surface-container flex items-center justify-center rounded-lg mb-6 text-primary-fixed-dim group-hover:bg-primary-fixed-dim group-hover:text-on-primary-fixed-variant transition-colors duration-300">
-                  <span className="material-symbols-outlined text-[28px]" style={{ fontVariationSettings: "'FILL' 1" }}>history</span>
+              <div className="glass-panel dark:bg-zinc-900 dark:border-zinc-800 rounded-2xl p-6 hover-lift flex flex-col h-full relative overflow-hidden">
+                <div className="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-5 border border-amber-100 dark:border-amber-900">
+                  <span className="material-symbols-outlined text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>monitoring</span>
                 </div>
-                <h3 className="text-xl font-bold text-on-background mb-3">Career Time Machine</h3>
-                <p className="text-on-surface-variant flex-grow">
-                  Simulate future projections of your career growth based on current learning trajectories and market demand data.
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2 font-heading">Career Simulator</h3>
+                <p className="text-slate-600 dark:text-zinc-400 text-xs leading-relaxed flex-grow">
+                  Simulate future career and salary trajectories based on study intensity, market demand data, and tech specializations.
                 </p>
               </div>
             </div>
@@ -162,18 +188,18 @@ export default function LandingPage() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-inverse-surface py-6 px-gutter border-t border-outline-variant/20">
-        <div className="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-md text-inverse-on-surface">
-          <div className="flex items-center gap-sm">
-            <span className="material-symbols-outlined text-primary-fixed-dim">psychiatry</span>
-            <span className="font-semibold">LearnWise AI</span>
+      <footer className="bg-slate-900 dark:bg-black py-8 px-4 md:px-8 border-t border-slate-800 text-slate-400 text-xs">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+          <div className="flex items-center gap-2 text-white font-bold font-heading">
+            <span className="material-symbols-outlined text-emerald-400">psychiatry</span>
+            <span>LearnWise AI</span>
           </div>
-          <div className="flex gap-md text-sm text-surface-variant">
-            <a className="hover:text-primary-fixed-dim transition-colors" href="#">Privacy Policy</a>
-            <a className="hover:text-primary-fixed-dim transition-colors" href="#">Terms of Service</a>
-            <a className="hover:text-primary-fixed-dim transition-colors" href="#">Contact Support</a>
+          <div className="flex gap-6">
+            <a className="hover:text-emerald-400 transition" href="#">Privacy Policy</a>
+            <a className="hover:text-emerald-400 transition" href="#">Terms of Service</a>
+            <a className="hover:text-emerald-400 transition" href="#">Architecture Guide</a>
           </div>
-          <div className="text-sm text-surface-variant">
+          <div>
             © 2026 LearnWise AI. All rights reserved.
           </div>
         </div>
