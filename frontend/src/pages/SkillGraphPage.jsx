@@ -1,7 +1,9 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { API } from '../utils/api';
+import { useTheme } from '../context/ThemeContext';
 
 export default function SkillGraphPage() {
+  const { isDark } = useTheme();
   const [graph, setGraph] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -150,42 +152,42 @@ export default function SkillGraphPage() {
   });
 
   return (
-    <div className="flex-grow flex flex-col md:flex-row h-full overflow-hidden bg-background text-on-background">
+    <div className="flex-grow flex flex-col md:flex-row h-full overflow-hidden bg-[#f4fbf4] dark:bg-[#05050f] text-on-background dark:text-zinc-100 transition-colors duration-500 animate-fade-in-up relative z-10">
       
       {/* Graph Canvas */}
       <div className="flex-grow p-md md:p-xl flex flex-col h-full overflow-hidden">
-        <div className="border-b border-surface-variant/30 pb-md mb-md flex flex-col md:flex-row justify-between items-start md:items-center gap-md">
+        <div className="border-b border-surface-variant/30 dark:border-zinc-800/60 pb-md mb-md flex flex-col md:flex-row justify-between items-start md:items-center gap-md">
           <div>
-            <h2 className="text-2xl font-bold text-on-background flex items-center gap-xs">
-              <span className="material-symbols-outlined text-primary text-2xl">hub</span>
-              Skill Knowledge Graph
+            <h2 className="text-2xl font-bold text-on-background dark:text-zinc-50 flex items-center gap-xs">
+              <span className="material-symbols-outlined text-indigo-600 dark:text-cyan-400 text-2xl">hub</span>
+              Constellation Star Map
             </h2>
-            <p className="text-on-surface-variant text-sm mt-xs">
-              Prerequisite network of your learning goals. Click a node to view market demand metrics.
+            <p className="text-on-surface-variant dark:text-zinc-400 text-sm mt-xs">
+              Prerequisite stellar network of your vector profile. Select a sector star to query telemetric demand.
             </p>
           </div>
           
           {/* Controls: Search and Status Filters */}
           <div className="flex items-center gap-sm w-full md:w-auto">
             <div className="relative flex-grow md:flex-grow-0">
-              <span className="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+              <span className="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant dark:text-zinc-450 text-[18px]">search</span>
               <input
                 type="text"
-                placeholder="Search skills..."
-                className="pl-xl pr-md py-1.5 w-full md:w-48 rounded-lg border border-outline-variant bg-surface text-xs focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition dark:bg-slate-800"
+                placeholder="Scan sector nodes..."
+                className="pl-xl pr-md py-1.5 w-full md:w-48 rounded-lg border border-outline-variant/30 dark:border-zinc-700 bg-white/50 dark:bg-zinc-800/60 text-on-surface dark:text-zinc-100 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:focus:ring-cyan-500 focus:border-transparent transition"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
             </div>
             
             <select
-              className="px-md py-1.5 rounded-lg border border-outline-variant bg-surface text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-primary transition dark:bg-slate-800"
+              className="px-md py-1.5 rounded-lg border border-outline-variant/30 dark:border-zinc-700 bg-white/50 dark:bg-zinc-800/60 text-on-surface dark:text-zinc-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:focus:ring-cyan-500 transition"
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
             >
-              <option value="all">All Skills</option>
-              <option value="learned">Learned</option>
-              <option value="to-learn">To Learn</option>
+              <option value="all">All Sectors</option>
+              <option value="learned">Orbit Achieved</option>
+              <option value="to-learn">Pending Scan</option>
             </select>
           </div>
         </div>
@@ -193,10 +195,10 @@ export default function SkillGraphPage() {
         {/* Graph Render Container */}
         <div 
           ref={containerRef}
-          className="flex-1 bg-surface border border-outline-variant/30 rounded-xl relative shadow-inner overflow-hidden min-h-[400px] dark:bg-slate-900"
+          className="flex-1 bg-white/20 dark:bg-zinc-950/40 border border-indigo-500/20 dark:border-cyan-500/25 rounded-xl relative shadow-inner overflow-hidden min-h-[400px] backdrop-blur-sm"
         >
           {/* Background grid representation */}
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#e5e7eb_1px,transparent_1px),linear-gradient(to_bottom,#e5e7eb_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none opacity-40"></div>
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(99,102,241,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(99,102,241,0.06)_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,rgba(6,182,212,0.07)_1px,transparent_1px),linear-gradient(to_bottom,rgba(6,182,212,0.07)_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none opacity-60"></div>
 
           {/* SVG Connecting Edges */}
           <svg className="absolute inset-0 w-full h-full pointer-events-none z-10">
@@ -210,7 +212,7 @@ export default function SkillGraphPage() {
                 markerHeight="6"
                 orient="auto-start-reverse"
               >
-                <path d="M 0 0 L 10 5 L 0 10 z" fill="#bbcabf" className="dark:fill-slate-600" />
+                <path d="M 0 0 L 10 5 L 0 10 z" fill={isDark ? '#6b21a8' : '#6366f1'} />
               </marker>
               <marker
                 id="arrow-learned"
@@ -221,7 +223,7 @@ export default function SkillGraphPage() {
                 markerHeight="6"
                 orient="auto-start-reverse"
               >
-                <path d="M 0 0 L 10 5 L 0 10 z" fill="#10b981" />
+                <path d="M 0 0 L 10 5 L 0 10 z" fill={isDark ? '#06b6d4' : '#6366f1'} />
               </marker>
             </defs>
             {edges.map((edge, idx) => {
@@ -238,10 +240,10 @@ export default function SkillGraphPage() {
                   y1={`${start.y}%`}
                   x2={`${end.x}%`}
                   y2={`${end.y}%`}
-                  stroke={isLearned ? '#10b981' : '#cbd5e1'}
-                  className="dark:stroke-slate-700"
+                  stroke={isLearned ? (isDark ? '#06b6d4' : '#6366f1') : (isDark ? 'rgba(168, 85, 247, 0.25)' : 'rgba(99, 102, 241, 0.3)')}
+                  className={`${isLearned ? '' : 'animate-svg-dash'}`}
                   strokeWidth={isLearned ? '2.5' : '1.5'}
-                  strokeDasharray={isLearned ? 'none' : '4,4'}
+                  strokeDasharray={isLearned ? 'none' : '6,6'}
                   markerEnd={isLearned ? 'url(#arrow-learned)' : 'url(#arrow)'}
                 />
               );
@@ -261,18 +263,23 @@ export default function SkillGraphPage() {
                 style={{ left: `${x}%`, top: `${y}%` }}
                 className="absolute -translate-x-1/2 -translate-y-1/2 z-20 group transition-all duration-300"
               >
+                {/* Orbiting Moon indicator */}
+                {isSelected && (
+                  <span className="absolute w-2.5 h-2.5 bg-indigo-600 dark:bg-cyan-400 rounded-full animate-orbit pointer-events-none z-30" style={{ left: '-5px', top: '-5px' }}></span>
+                )}
+
                 <button
                   onClick={() => setSelectedNode(node)}
                   className={`px-md py-2 font-bold text-xs rounded-full border-2 shadow-md cursor-pointer hover:scale-105 transition-all duration-300 flex items-center gap-xs ${
                     isLearned
-                      ? 'bg-emerald-500 hover:bg-emerald-600 text-white border-white dark:border-slate-800 ring-4 ring-emerald-500/10'
-                      : 'bg-blue-500 hover:bg-blue-600 text-white border-white dark:border-slate-800 ring-4 ring-blue-500/10'
-                  } ${isSelected ? 'ring-primary/40 ring-[6px] border-primary scale-105' : ''} ${
+                      ? 'bg-indigo-600 dark:bg-cyan-600 text-white border-white dark:border-zinc-950 ring-4 ring-indigo-500/10 dark:ring-cyan-500/10 shadow-lg shadow-indigo-600/20 dark:shadow-cyan-500/25'
+                      : 'bg-slate-700/65 dark:bg-zinc-800/80 text-slate-200 dark:text-zinc-300 border-white dark:border-zinc-950 ring-4 ring-slate-500/5'
+                  } ${isSelected ? 'ring-indigo-600/40 dark:ring-cyan-500/40 ring-[6px] border-indigo-600 dark:border-cyan-400 scale-105' : ''} ${
                     !isHighlighted && (searchTerm || statusFilter !== 'all') ? 'opacity-30 scale-95' : 'opacity-100'
                   }`}
                 >
                   <span className="material-symbols-outlined text-[14px]">
-                    {isLearned ? 'verified' : 'hourglass_empty'}
+                    {isLearned ? 'stars' : 'wb_twilight'}
                   </span>
                   {node.name}
                 </button>
@@ -281,14 +288,14 @@ export default function SkillGraphPage() {
           })}
 
           {/* Legend indicator */}
-          <div className="absolute bottom-md left-md bg-surface/90 dark:bg-slate-800/90 backdrop-blur border border-outline-variant/30 rounded-lg p-sm flex items-center gap-md z-30 shadow-md">
-            <div className="flex items-center gap-xs text-xs font-semibold text-on-surface-variant">
-              <span className="w-3 h-3 rounded-full bg-emerald-500 border border-white dark:border-slate-800"></span>
-              Learned
+          <div className="absolute bottom-md left-md bg-white/50 dark:bg-zinc-900/60 backdrop-blur border border-outline-variant/30 dark:border-zinc-800 rounded-lg p-sm flex items-center gap-md z-30 shadow-md">
+            <div className="flex items-center gap-xs text-xs font-bold text-on-surface-variant dark:text-zinc-350">
+              <span className="w-3 h-3 rounded-full bg-indigo-600 dark:bg-cyan-600 border border-white dark:border-zinc-900"></span>
+              Orbit Achieved
             </div>
-            <div className="flex items-center gap-xs text-xs font-semibold text-on-surface-variant">
-              <span className="w-3 h-3 rounded-full bg-blue-500 border border-white dark:border-slate-800"></span>
-              To Learn
+            <div className="flex items-center gap-xs text-xs font-bold text-on-surface-variant dark:text-zinc-350">
+              <span className="w-3 h-3 rounded-full bg-slate-700 dark:bg-zinc-800 border border-white dark:border-zinc-900"></span>
+              Pending Scan
             </div>
           </div>
         </div>
@@ -296,77 +303,79 @@ export default function SkillGraphPage() {
 
       {/* Details Side Panel */}
       {selectedNode && (
-        <div className="w-full md:w-80 border-t md:border-t-0 md:border-l border-surface-variant/30 bg-surface/50 dark:bg-slate-900/60 backdrop-blur-xl p-md md:p-lg flex flex-col gap-md z-20 shrink-0 h-1/2 md:h-full overflow-y-auto animate-in slide-in-from-right-5 duration-300">
-          <div className="flex justify-between items-center border-b border-surface-variant/30 pb-sm">
-            <h3 className="font-bold text-on-surface flex items-center gap-xs">
-              <span className="material-symbols-outlined text-primary text-xl">hub</span>
-              Skill Inspector
+        <div className="w-full md:w-80 border-t md:border-t-0 md:border-l border-surface-variant/30 dark:border-zinc-850 bg-surface/50 dark:bg-zinc-900/80 backdrop-blur-xl p-md md:p-lg flex flex-col gap-md z-20 shrink-0 h-1/2 md:h-full overflow-y-auto animate-in slide-in-from-right-5 duration-300">
+          <div className="flex justify-between items-center border-b border-surface-variant/30 dark:border-zinc-800 pb-sm">
+            <h3 className="font-bold text-on-surface dark:text-zinc-150 flex items-center gap-xs">
+              <span className="material-symbols-outlined text-indigo-600 dark:text-cyan-400 text-xl">satellite_alt</span>
+              Sector Star Analyzer
             </h3>
             <button 
               onClick={() => setSelectedNode(null)}
-              className="text-on-surface-variant hover:text-on-surface p-1 rounded-full hover:bg-surface-variant/20 transition"
+              className="text-on-surface-variant dark:text-zinc-450 hover:text-on-surface dark:hover:text-zinc-200 p-1 rounded-full hover:bg-surface-variant/20 dark:hover:bg-zinc-800/40 transition"
             >
               <span className="material-symbols-outlined">close</span>
             </button>
           </div>
 
           <div className="space-y-sm">
-            <span className="text-[10px] text-on-surface-variant font-bold uppercase tracking-wider block">SKILL NAME</span>
-            <h4 className="font-bold text-xl text-on-surface">{selectedNode.name}</h4>
+            <span className="text-[10px] text-on-surface-variant dark:text-zinc-450 font-bold uppercase tracking-wider block">STAR NAME</span>
+            <h4 className="font-bold text-xl text-on-surface dark:text-zinc-100">{selectedNode.name}</h4>
             <div className="flex items-center gap-sm">
-              <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${
-                selectedNode.status === 'learned' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-400' : 'bg-blue-100 text-blue-700 dark:bg-blue-950/30 dark:text-blue-400'
+              <span className={`text-xs font-bold px-2 py-0.5 rounded-full border ${
+                selectedNode.status === 'learned' 
+                  ? 'bg-indigo-100 text-indigo-700 border-indigo-200 dark:bg-cyan-950/20 dark:text-cyan-400 dark:border-cyan-800/30' 
+                  : 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-zinc-800/40 dark:text-zinc-350 dark:border-zinc-700/50'
               }`}>
-                {selectedNode.status === 'learned' ? 'Assessed: Learned' : 'Pending: To Learn'}
+                {selectedNode.status === 'learned' ? 'Orbit Achieved' : 'Sensor Scan Pending'}
               </span>
             </div>
           </div>
 
-          <div className="border-t border-surface-variant/30 pt-md space-y-md flex-grow">
+          <div className="border-t border-surface-variant/30 dark:border-zinc-800 pt-md space-y-md flex-grow">
             {/* Market Demand Stats */}
-            <div className="space-y-sm bg-surface-variant/10 border border-outline-variant/30 rounded-lg p-sm shadow-sm">
-              <span className="text-[10px] text-on-surface-variant font-bold uppercase tracking-wider block">Market Metrics</span>
+            <div className="space-y-sm bg-surface-variant/10 dark:bg-zinc-800/20 border border-outline-variant/30 dark:border-zinc-850 rounded-lg p-sm shadow-sm">
+              <span className="text-[10px] text-on-surface-variant dark:text-zinc-450 font-bold uppercase tracking-wider block">Telemetric Metrics</span>
               <div className="grid grid-cols-2 gap-sm text-center">
-                <div className="p-xs bg-surface border border-outline-variant/20 rounded dark:bg-slate-800">
-                  <div className="text-sm font-bold text-primary">{selectedNode.demandScore || 80}/100</div>
-                  <div className="text-[9px] text-on-surface-variant font-semibold">Demand Score</div>
+                <div className="p-xs bg-white dark:bg-zinc-850 border border-outline-variant/20 dark:border-zinc-800 rounded">
+                  <div className="text-sm font-bold text-indigo-600 dark:text-cyan-400">{selectedNode.demandScore || 80}/100</div>
+                  <div className="text-[9px] text-on-surface-variant dark:text-zinc-450 font-semibold">Demand Score</div>
                 </div>
-                <div className="p-xs bg-surface border border-outline-variant/20 rounded dark:bg-slate-800">
-                  <div className="text-sm font-bold text-secondary">+{selectedNode.growthRate || 12}%</div>
-                  <div className="text-[9px] text-on-surface-variant font-semibold">Growth Rate</div>
+                <div className="p-xs bg-white dark:bg-zinc-850 border border-outline-variant/20 dark:border-zinc-800 rounded">
+                  <div className="text-sm font-bold text-purple-600 dark:text-fuchsia-400">+{selectedNode.growthRate || 12}%</div>
+                  <div className="text-[9px] text-on-surface-variant dark:text-zinc-450 font-semibold">Expansion Rate</div>
                 </div>
               </div>
             </div>
 
             {/* Prerequisites */}
             <div className="space-y-sm">
-              <span className="text-[10px] text-on-surface-variant font-bold uppercase tracking-wider block">Prerequisites</span>
+              <span className="text-[10px] text-on-surface-variant dark:text-zinc-450 font-bold uppercase tracking-wider block">Dependencies (Prereqs)</span>
               {selectedNode.prerequisites && selectedNode.prerequisites.length > 0 ? (
                 <div className="flex flex-wrap gap-xs">
                   {selectedNode.prerequisites.map(p => (
-                    <span key={p} className="px-sm py-0.5 bg-surface rounded border border-outline-variant/30 text-xs font-semibold text-on-surface-variant dark:bg-slate-800">
+                    <span key={p} className="px-sm py-0.5 bg-white dark:bg-zinc-850 rounded border border-outline-variant/30 dark:border-zinc-800 text-xs font-semibold text-on-surface-variant dark:text-zinc-400">
                       {p}
                     </span>
                   ))}
                 </div>
               ) : (
-                <span className="text-xs text-on-surface-variant font-semibold">No prerequisites. Foundation skill.</span>
+                <span className="text-xs text-on-surface-variant dark:text-zinc-450 font-semibold">No gravity blockages. Base cluster.</span>
               )}
             </div>
 
             {/* Dependencies */}
             <div className="space-y-sm">
-              <span className="text-[10px] text-on-surface-variant font-bold uppercase tracking-wider block">Enables Skills</span>
+              <span className="text-[10px] text-on-surface-variant dark:text-zinc-450 font-bold uppercase tracking-wider block">Unlocks Channels</span>
               {selectedNode.dependencies && selectedNode.dependencies.length > 0 ? (
                 <div className="flex flex-wrap gap-xs">
                   {selectedNode.dependencies.map(d => (
-                    <span key={d} className="px-sm py-0.5 bg-surface rounded border border-outline-variant/30 text-xs font-semibold text-on-surface-variant dark:bg-slate-800">
+                    <span key={d} className="px-sm py-0.5 bg-white dark:bg-zinc-850 rounded border border-outline-variant/30 dark:border-zinc-800 text-xs font-semibold text-on-surface-variant dark:text-zinc-400">
                       {d}
                     </span>
                   ))}
                 </div>
               ) : (
-                <span className="text-xs text-on-surface-variant font-semibold">Final node in this branch.</span>
+                <span className="text-xs text-on-surface-variant dark:text-zinc-450 font-semibold">Dead-end system branch.</span>
               )}
             </div>
           </div>

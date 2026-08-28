@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { API } from '../utils/api';
+import { useTheme } from '../context/ThemeContext';
 
 export default function SettingsPage() {
   const navigate = useNavigate();
@@ -8,11 +9,7 @@ export default function SettingsPage() {
   const [profile, setProfile] = useState(null);
   const [paths, setPaths] = useState([]);
   
-  // Theme state
-  const [isDarkMode, setIsDarkMode] = useState(
-    localStorage.getItem('lw_theme') === 'dark' ||
-    (!('lw_theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)
-  );
+  const { isDark: isDarkMode, toggleTheme: handleToggleTheme } = useTheme();
 
   // Form states
   const [name, setName] = useState('');
@@ -60,18 +57,6 @@ export default function SettingsPage() {
       setErrorMsg(err.message || 'Failed to load settings data.');
     } finally {
       setLoading(false);
-    }
-  };
-
-  const handleToggleTheme = () => {
-    const nextDark = !isDarkMode;
-    setIsDarkMode(nextDark);
-    if (nextDark) {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('lw_theme', 'dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('lw_theme', 'light');
     }
   };
 

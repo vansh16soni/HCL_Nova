@@ -373,17 +373,20 @@ class BackwardLearningService {
   async findOrCreateCourseForSkill(skillName) {
     let course = await Course.findOne({ skillsGained: { $in: [skillName] } });
     if (!course) {
-      course = {
-        id: `course-${skillName.toLowerCase().replace(/\s/g, '-')}`,
-        title: `${skillName} Fundamentals`,
-        description: `Master ${skillName} from basics to advanced`,
-        skillsGained: [skillName],
-        estimatedHours: 20,
-        difficulty: 'intermediate',
-      };
-      return course;
+      const docId = `course-${skillName.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9\-]/g, '')}`;
+      course = await Course.findOneAndUpdate(
+        { title: `${skillName} Fundamentals` },
+        {
+          title: `${skillName} Fundamentals`,
+          description: `Master ${skillName} from basics to advanced`,
+          skillsGained: [skillName],
+          estimatedHours: 20,
+          difficulty: 'intermediate',
+        },
+        { new: true, upsert: true }
+      );
     }
-    return course.toObject();
+    return course.toObject ? course.toObject() : course;
   }
 
   addMilestones(path, pathType = 'theory-first') {

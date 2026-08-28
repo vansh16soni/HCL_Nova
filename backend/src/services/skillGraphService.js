@@ -19,6 +19,8 @@ class SkillGraphService {
         const completedCourses = activePath.courses.filter(c => c.status === 'completed');
         if (completedCourses.length > 0) {
           const completedCourseIds = completedCourses.map(c => c.courseId);
+          
+          // 1. Process ObjectId courseIds
           const validObjectIds = completedCourseIds.filter(id => /^[0-9a-fA-F]{24}$/.test(id.toString()));
           const coursesData = validObjectIds.length > 0 ? await Course.find({ _id: { $in: validObjectIds } }) : [];
           coursesData.forEach(c => {
@@ -26,6 +28,16 @@ class SkillGraphService {
               completedSkillNames.add(s.toLowerCase());
             });
           });
+
+          // 2. Process string courseIds (fallback mock items)
+          const stringIds = completedCourseIds.filter(id => !/^[0-9a-fA-F]{24}$/.test(id.toString()));
+          for (const sId of stringIds) {
+            const idStr = sId.toString();
+            if (idStr.startsWith('course-')) {
+              const skillNameRaw = idStr.replace('course-', '').replace(/-/g, ' ');
+              completedSkillNames.add(skillNameRaw.toLowerCase());
+            }
+          }
         }
       }
     } catch (err) {

@@ -33,38 +33,45 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-md relative overflow-y-auto">
+    <div className="min-h-screen bg-[#f4fbf4] dark:bg-[#05050f] text-on-background dark:text-zinc-100 flex items-center justify-center p-md relative overflow-y-auto transition-colors duration-500 animate-fade-in-up">
       {/* Background decorations */}
-      <div className="absolute top-[10%] right-[10%] w-[300px] h-[300px] rounded-full bg-primary-container/5 blur-3xl pointer-events-none"></div>
-      <div className="absolute bottom-[20%] left-[5%] w-[250px] h-[250px] rounded-full bg-tertiary-container/5 blur-3xl pointer-events-none"></div>
+      <div className="cosmic-background">
+        <div className="starfield">
+          <div className="star-group-1"></div>
+          <div className="star-group-2"></div>
+          <div className="star-group-3"></div>
+        </div>
+        <div className="cosmic-nebula-blue"></div>
+        <div className="cosmic-nebula-purple"></div>
+      </div>
 
       <main className="w-full max-w-[480px] mx-auto z-10">
         <div className="text-center mb-xl">
-          <h1 className="font-display-lg text-4xl text-primary font-bold flex justify-center items-center gap-xs">
-            <span className="material-symbols-outlined text-4xl" style={{ fontVariationSettings: "'FILL' 1" }}>psychiatry</span>
+          <h1 className="font-display-lg text-4xl text-indigo-600 dark:text-cyan-400 font-bold flex justify-center items-center gap-xs animate-fade-in-up">
+            <span className="material-symbols-outlined text-4xl" style={{ fontVariationSettings: "'FILL' 1" }}>rocket</span>
             LearnWise AI
           </h1>
-          <p className="text-on-surface-variant font-medium mt-sm">Your AI-Powered Learning Mentor</p>
+          <p className="text-on-surface-variant dark:text-zinc-400 font-bold mt-sm">Your Stellar Learning Mentor</p>
         </div>
 
-        <div className="bg-white border border-surface-variant rounded-xl p-xl shadow-lg shadow-primary/5">
-          <h2 className="text-2xl font-bold text-on-background mb-sm">Create Account</h2>
-          <p className="text-on-surface-variant mb-lg">Start building your personalized learning roadmap.</p>
+        <div className="glass-panel border border-outline-variant/30 dark:border-zinc-800/80 rounded-xl p-xl shadow-lg backdrop-blur-md bg-white/30 dark:bg-zinc-950/40 animate-fade-in-up">
+          <h2 className="text-2xl font-bold text-on-background dark:text-zinc-50 mb-sm">Create Account</h2>
+          <p className="text-on-surface-variant dark:text-zinc-400 mb-lg">Start building your personalized learning roadmap.</p>
 
           {error && (
-            <div className="mb-md p-sm bg-error-container/20 border border-error/30 text-error rounded-lg text-sm font-semibold">
+            <div className="mb-md p-sm bg-error-container/20 border border-error/30 dark:border-red-900/30 text-error dark:text-red-400 rounded-lg text-sm font-semibold">
               {error}
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="flex flex-col gap-md">
             <div className="flex flex-col gap-xs">
-              <label className="font-semibold text-sm text-on-surface" htmlFor="name">Full Name</label>
+              <label className="font-semibold text-sm text-on-surface dark:text-zinc-300" htmlFor="name">Full Name</label>
               <input 
                 id="name" 
                 type="text" 
                 required
-                className="w-full rounded-lg border border-outline-variant bg-surface px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                className="w-full rounded-lg border border-outline-variant dark:border-zinc-700 bg-white/50 dark:bg-zinc-800/50 text-on-surface dark:text-zinc-100 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:focus:ring-cyan-500 focus:border-transparent transition"
                 placeholder="Priya Sharma"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -72,12 +79,12 @@ export default function RegisterPage() {
             </div>
 
             <div className="flex flex-col gap-xs">
-              <label className="font-semibold text-sm text-on-surface" htmlFor="email">Email Address</label>
+              <label className="font-semibold text-sm text-on-surface dark:text-zinc-300" htmlFor="email">Email Address</label>
               <input 
                 id="email" 
                 type="email" 
                 required
-                className="w-full rounded-lg border border-outline-variant bg-surface px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                className="w-full rounded-lg border border-outline-variant dark:border-zinc-700 bg-white/50 dark:bg-zinc-800/50 text-on-surface dark:text-zinc-100 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:focus:ring-cyan-500 focus:border-transparent transition"
                 placeholder="you@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -85,12 +92,12 @@ export default function RegisterPage() {
             </div>
 
             <div className="flex flex-col gap-xs">
-              <label className="font-semibold text-sm text-on-surface" htmlFor="password">Password</label>
+              <label className="font-semibold text-sm text-on-surface dark:text-zinc-300" htmlFor="password">Password</label>
               <input 
                 id="password" 
                 type="password" 
                 required
-                className="w-full rounded-lg border border-outline-variant bg-surface px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                className="w-full rounded-lg border border-outline-variant dark:border-zinc-700 bg-white/50 dark:bg-zinc-800/50 text-on-surface dark:text-zinc-100 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:focus:ring-cyan-500 focus:border-transparent transition"
                 placeholder="Min 6 characters"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -100,15 +107,15 @@ export default function RegisterPage() {
             <button 
               type="submit"
               disabled={loading}
-              className="bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container font-semibold py-3 rounded-lg shadow-md transition-colors mt-sm disabled:opacity-50"
+              className="bg-indigo-600 hover:bg-indigo-500 dark:bg-cyan-600 dark:hover:bg-cyan-500 text-white font-semibold py-3 rounded-lg shadow-md transition-colors mt-sm disabled:opacity-50 hover:scale-[1.01] active:scale-95 duration-200"
             >
               {loading ? 'Creating Account...' : 'Sign Up'}
             </button>
           </form>
 
-          <div className="mt-lg pt-md border-t border-surface-variant/30 text-center">
-            <p className="text-sm text-on-surface-variant">
-              Already have an account? <Link to="/login" className="text-primary font-semibold hover:underline">Log in</Link>
+          <div className="mt-lg pt-md border-t border-surface-variant/30 dark:border-zinc-800/80 text-center">
+            <p className="text-sm text-on-surface-variant dark:text-zinc-400">
+              Already have an account? <Link to="/login" className="text-indigo-600 dark:text-cyan-400 font-semibold hover:underline">Log in</Link>
             </p>
           </div>
         </div>

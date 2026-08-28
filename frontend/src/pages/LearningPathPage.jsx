@@ -195,33 +195,33 @@ export default function LearningPathPage() {
   const completedCoursesCount = activePath.courses.filter(c => c.status === 'completed').length;
 
   return (
-    <div className="flex-grow flex flex-col md:flex-row h-full overflow-hidden">
+    <div className="flex-grow flex flex-col md:flex-row h-full overflow-hidden transition-colors duration-300 animate-fade-in-up relative z-10">
       
       {/* Timeline Section */}
       <div className="flex-1 overflow-y-auto p-md md:p-xl space-y-lg h-full">
         
         {/* Header Summary */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-md border-b border-surface-variant/30 pb-lg">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-md border-b border-surface-variant/30 dark:border-zinc-800/60 pb-lg">
           <div>
-            <h2 className="text-2xl font-bold text-on-background flex items-center gap-xs">
-              <span className="material-symbols-outlined text-primary text-2xl">route</span>
-              {activePath.name}
+            <h2 className="text-2xl font-bold text-on-background dark:text-zinc-50 flex items-center gap-xs">
+              <span className="material-symbols-outlined text-indigo-600 dark:text-cyan-400 text-2xl">rocket_launch</span>
+              Stellar Trajectory Log
             </h2>
-            <p className="text-on-surface-variant text-sm mt-xs">
-              Prerequisite-ordered roadmap. Recalibrates dynamically based on study pace.
+            <p className="text-on-surface-variant dark:text-zinc-400 text-sm mt-xs">
+              Chronological flight-path waypoints. Core engines recalculate drift rates dynamically.
             </p>
           </div>
           
           {/* Path universe selector */}
-          <div className="flex items-center gap-xs p-1 bg-surface-container rounded-lg border border-outline-variant/30 self-start md:self-auto shadow-sm">
+          <div className="flex items-center gap-xs p-1 bg-surface-container dark:bg-zinc-800/40 rounded-lg border border-outline-variant/30 dark:border-zinc-800/80 self-start md:self-auto shadow-sm">
             {['theory-first', 'project-based', 'career-focused'].map((type) => (
               <button
                 key={type}
                 onClick={() => handleSwitchUniverse(type)}
                 className={`px-sm py-1.5 rounded-md font-semibold text-xs transition-all ${
                   activePath.pathType === type || (type === 'theory-first' && !activePath.pathType)
-                    ? 'bg-white text-primary shadow-sm font-bold border border-outline-variant/10'
-                    : 'text-on-surface-variant hover:text-on-surface'
+                    ? 'bg-white dark:bg-zinc-800 text-indigo-600 dark:text-cyan-400 shadow-md font-bold border border-outline-variant/10 dark:border-zinc-700/50'
+                    : 'text-on-surface-variant dark:text-zinc-450 hover:text-on-surface dark:hover:text-zinc-350'
                 }`}
               >
                 {type === 'theory-first' ? 'Theory-First' : type === 'project-based' ? 'Project-Based' : 'Career-Focused'}
@@ -233,7 +233,7 @@ export default function LearningPathPage() {
         {/* Learning Path Timeline */}
         <div className="relative pl-8 space-y-md">
           {/* Vertical Timeline Line */}
-          <div className="absolute left-3 top-2 bottom-2 w-0.5 border-l-2 border-dashed border-outline-variant/40"></div>
+          <div className="absolute left-3 top-2 bottom-2 w-0.5 border-l-2 border-dashed border-outline-variant/40 dark:border-zinc-800/80"></div>
 
           {activePath.courses.map((course, idx) => {
             const isCompleted = course.status === 'completed';
@@ -245,12 +245,12 @@ export default function LearningPathPage() {
             return (
               <React.Fragment key={course.courseId}>
                 <div 
-                  className={`relative bg-white border rounded-xl p-md shadow-sm hover:shadow-md transition-all duration-300 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-md ${
+                  className={`relative glass-card border rounded-xl p-md shadow-sm hover:shadow-md transition-all duration-300 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-md ${
                     isCompleted 
-                      ? 'border-primary/20 bg-primary/5' 
+                      ? 'border-indigo-500/20 bg-indigo-500/5 dark:border-cyan-500/25 dark:bg-cyan-950/10' 
                       : isFirstPending 
-                        ? 'border-primary-container ring-2 ring-primary-container/20' 
-                        : 'border-surface-variant/75'
+                        ? 'border-indigo-600 dark:border-cyan-400 ring-2 ring-indigo-500/20 dark:ring-cyan-500/20' 
+                        : 'border-surface-variant/50 dark:border-zinc-800/70'
                   }`}
                 >
                   {/* Circle Timeline Bullet */}
@@ -259,8 +259,8 @@ export default function LearningPathPage() {
                       onClick={() => handleToggleCourse(course.courseId, course.status)}
                       className={`w-6 h-6 rounded-full border-2 flex items-center justify-center shadow-sm transition-all duration-300 ${
                         isCompleted
-                          ? 'bg-primary border-primary text-white scale-110'
-                          : 'bg-white border-outline hover:border-primary'
+                          ? 'bg-indigo-600 dark:bg-cyan-500 border-indigo-600 dark:border-cyan-500 text-white scale-110'
+                          : 'bg-white dark:bg-zinc-900 border-slate-300 dark:border-zinc-800 hover:border-indigo-500 dark:hover:border-cyan-500'
                       }`}
                     >
                       {isCompleted && <span className="material-symbols-outlined text-[14px] font-bold">check</span>}
@@ -270,21 +270,21 @@ export default function LearningPathPage() {
                   {/* Course Details */}
                   <div className="flex-1">
                     <div className="flex items-center gap-sm">
-                      <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${
+                      <span className={`text-xs font-bold px-2 py-0.5 rounded-full border ${
                         course.difficulty === 'beginner' 
-                          ? 'bg-green-100 text-green-700' 
+                          ? 'bg-green-100 text-green-700 border-green-200 dark:bg-green-950/20 dark:text-green-400 dark:border-green-800/30' 
                           : course.difficulty === 'advanced' 
-                            ? 'bg-purple-100 text-purple-700' 
-                            : 'bg-blue-100 text-blue-700'
+                            ? 'bg-purple-100 text-purple-700 border-purple-200 dark:bg-purple-950/20 dark:text-purple-400 dark:border-purple-800/30' 
+                            : 'bg-blue-100 text-blue-700 border-blue-200 dark:bg-blue-950/20 dark:text-blue-400 dark:border-blue-800/30'
                       }`}>
                         {course.difficulty}
                       </span>
-                      <span className="text-xs text-on-surface-variant font-bold">{course.estimatedHours}h estimate</span>
+                      <span className="text-xs text-on-surface-variant dark:text-zinc-400 font-bold">{course.estimatedHours}h launch span</span>
                     </div>
-                    <h3 className={`text-lg font-bold mt-xs ${isCompleted ? 'line-through text-on-surface-variant' : 'text-on-surface'}`}>
+                    <h3 className={`text-lg font-bold mt-xs ${isCompleted ? 'line-through text-on-surface-variant dark:text-zinc-500' : 'text-on-surface dark:text-zinc-200'}`}>
                       {course.title}
                     </h3>
-                    <p className="text-on-surface-variant text-xs mt-sm font-semibold leading-relaxed">
+                    <p className="text-on-surface-variant dark:text-zinc-450 text-xs mt-sm font-semibold leading-relaxed">
                       {course.description}
                     </p>
                   </div>
@@ -293,26 +293,26 @@ export default function LearningPathPage() {
                   <div className="flex items-center gap-xs sm:self-center shrink-0">
                     <button
                       onClick={() => handleExplain(course)}
-                      className="text-primary hover:bg-primary-container/10 border border-primary/20 font-bold text-xs px-md py-2 rounded-lg flex items-center gap-xs transition"
+                      className="text-indigo-600 dark:text-cyan-400 hover:bg-indigo-500/10 dark:hover:bg-cyan-500/10 border border-indigo-500/20 dark:border-cyan-500/20 font-bold text-xs px-md py-2 rounded-lg flex items-center gap-xs transition"
                     >
                       <span className="material-symbols-outlined text-sm">smart_toy</span>
-                      Why Learn This?
+                      Telemetry Insight
                     </button>
                   </div>
                 </div>
 
                 {/* Milestone Checkpoint Card */}
                 {milestoneAfter && (
-                  <div className="relative -left-4 p-sm border border-dashed border-primary/30 bg-primary-container/5 rounded-lg flex items-center gap-sm max-w-sm animate-in fade-in duration-300">
-                    <span className={`material-symbols-outlined ${completedCoursesCount >= milestoneAfter.courseIndex ? 'text-primary font-bold' : 'text-outline'}`}>
+                  <div className="relative -left-4 p-sm border border-dashed border-indigo-500/20 dark:border-cyan-500/20 bg-indigo-500/5 dark:bg-cyan-500/5 rounded-lg flex items-center gap-sm max-w-sm animate-in fade-in duration-300">
+                    <span className={`material-symbols-outlined ${completedCoursesCount >= milestoneAfter.courseIndex ? 'text-indigo-600 dark:text-cyan-400 font-bold' : 'text-outline dark:text-zinc-500'}`}>
                       {completedCoursesCount >= milestoneAfter.courseIndex ? 'stars' : 'lock_open'}
                     </span>
                     <div>
-                      <h4 className="text-xs font-bold text-on-surface">{milestoneAfter.label}</h4>
-                      <p className="text-[10px] text-on-surface-variant font-semibold">{milestoneAfter.description}</p>
+                      <h4 className="text-xs font-bold text-on-surface dark:text-zinc-200">{milestoneAfter.label}</h4>
+                      <p className="text-[10px] text-on-surface-variant dark:text-zinc-450 font-semibold">{milestoneAfter.description}</p>
                     </div>
                     {completedCoursesCount >= milestoneAfter.courseIndex && (
-                      <span className="text-[10px] bg-primary/10 text-primary font-bold px-2 py-0.5 rounded-full ml-auto">Achieved</span>
+                      <span className="text-[10px] bg-indigo-500/10 dark:bg-cyan-500/10 text-indigo-600 dark:text-cyan-400 font-bold px-2 py-0.5 rounded-full ml-auto">Orbit Achieved</span>
                     )}
                   </div>
                 )}
@@ -324,35 +324,35 @@ export default function LearningPathPage() {
 
       {/* AI Mentor Side Explanation Drawer */}
       {explainingCourse && (
-        <div className="w-full md:w-80 border-t md:border-t-0 md:border-l border-surface-variant/30 bg-surface/40 backdrop-blur-xl p-md md:p-lg flex flex-col gap-md z-20 shrink-0 h-1/2 md:h-full overflow-y-auto animate-in slide-in-from-right-5 duration-300">
-          <div className="flex justify-between items-center border-b border-surface-variant/30 pb-sm">
-            <h3 className="font-bold text-on-surface flex items-center gap-xs">
-              <span className="material-symbols-outlined text-primary text-xl">smart_toy</span>
-              AI Mentor Layer
+        <div className="w-full md:w-80 border-t md:border-t-0 md:border-l border-surface-variant/30 dark:border-zinc-850 bg-surface/50 dark:bg-zinc-900/80 backdrop-blur-xl p-md md:p-lg flex flex-col gap-md z-20 shrink-0 h-1/2 md:h-full overflow-y-auto animate-in slide-in-from-right-5 duration-300">
+          <div className="flex justify-between items-center border-b border-surface-variant/30 dark:border-zinc-800 pb-sm">
+            <h3 className="font-bold text-on-surface dark:text-zinc-150 flex items-center gap-xs">
+              <span className="material-symbols-outlined text-indigo-600 dark:text-cyan-400 text-xl">smart_toy</span>
+              Cosmic Guidance
             </h3>
             <button 
               onClick={() => setExplainingCourse(null)}
-              className="text-on-surface-variant hover:text-on-surface"
+              className="text-on-surface-variant dark:text-zinc-450 hover:text-on-surface dark:hover:text-zinc-200"
             >
               <span className="material-symbols-outlined">close</span>
             </button>
           </div>
 
           <div className="space-y-sm">
-            <span className="text-[11px] text-outline font-bold uppercase tracking-wider">Explaining Course</span>
-            <h4 className="font-bold text-lg text-on-surface">{explainingCourse.title}</h4>
-            <p className="text-xs text-on-surface-variant font-semibold">Target Career Goal: {activePath.targetJob}</p>
+            <span className="text-[11px] text-outline dark:text-zinc-500 font-bold uppercase tracking-wider">Waypoint Details</span>
+            <h4 className="font-bold text-lg text-on-surface dark:text-zinc-150">{explainingCourse.title}</h4>
+            <p className="text-xs text-on-surface-variant dark:text-zinc-450 font-semibold">Mission Goal: {activePath.targetJob}</p>
           </div>
 
-          <div className="border-t border-surface-variant/30 pt-md flex-1">
+          <div className="border-t border-surface-variant/30 dark:border-zinc-800 pt-md flex-1">
             {fetchingExplanation ? (
               <div className="flex flex-col items-center justify-center py-xl gap-sm">
-                <span className="material-symbols-outlined text-primary text-3xl animate-spin">sync</span>
-                <p className="text-xs text-on-surface-variant font-bold">LLM generating explanation...</p>
+                <span className="material-symbols-outlined text-indigo-600 dark:text-cyan-400 text-3xl animate-spin">sync</span>
+                <p className="text-xs text-on-surface-variant dark:text-zinc-450 font-bold">Scanning stellar databases...</p>
               </div>
             ) : (
-              <div className="bg-white/80 p-md rounded-lg border border-primary/20 text-sm font-semibold leading-relaxed text-on-surface-variant shadow-sm relative">
-                <span className="absolute -top-2 left-4 px-2 bg-primary text-on-primary text-[9px] font-bold rounded-full">AI INSIGHT</span>
+              <div className="bg-white/80 dark:bg-zinc-800/60 p-md rounded-lg border border-indigo-500/20 dark:border-cyan-500/20 text-sm font-semibold leading-relaxed text-on-surface-variant dark:text-zinc-350 shadow-sm relative">
+                <span className="absolute -top-2 left-4 px-2 bg-indigo-600 dark:bg-cyan-500 text-white text-[9px] font-bold rounded-full">AI INSIGHT</span>
                 {explanationText}
               </div>
             )}

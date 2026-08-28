@@ -50,3 +50,9 @@ out/
 walkthrough.md
 implementation_plan.md
 task.md
+
+# Personal details
+personal/
+personal_details/
+personal_details.*
+secrets/
