@@ -9,7 +9,7 @@ try {
   const backendDir = path.join(rootDir, 'backend');
 
   console.log('\n📦 Step 1: Installing frontend dependencies & building React app...');
-  execSync('npm install', { cwd: frontendDir, stdio: 'inherit' });
+  execSync('npm install --include=dev', { cwd: frontendDir, stdio: 'inherit' });
   execSync('npm run build', { cwd: frontendDir, stdio: 'inherit' });
 
   console.log('\n📦 Step 2: Installing backend dependencies...');
