@@ -39,93 +39,117 @@ export default function SkillRadarPage() {
   }
 
   return (
-    <div className="flex-grow p-md md:p-xl space-y-xl max-w-container-max mx-auto overflow-y-auto h-full animate-fade-in-up relative z-10">
-      <div className="border-b border-surface-variant/30 dark:border-zinc-800/60 pb-md">
-        <h2 className="text-2xl font-bold text-on-background dark:text-zinc-50 flex items-center gap-xs">
-          <span className="material-symbols-outlined text-indigo-600 dark:text-cyan-400 text-2xl">radar</span>
-          Cosmic Sector Signal Radar
-        </h2>
-        <p className="text-on-surface-variant dark:text-zinc-400 text-sm mt-xs">
-          Deep-space telemetric demand scanners. Ground your trajectory recommendations in active galaxy sectors.
-        </p>
+    <div className="flex-grow p-4 md:p-8 space-y-6 max-w-7xl mx-auto overflow-y-auto h-full">
+      <div className="border-b border-slate-200/80 dark:border-zinc-800 pb-4">
+        <div className="flex items-center gap-2.5">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white shadow-xs">
+            <span className="material-symbols-outlined text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>radar</span>
+          </div>
+          <div>
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white font-heading">
+              Real-World Job Market Radar
+            </h2>
+            <p className="text-slate-500 dark:text-zinc-400 text-xs">
+              Live job market demand scoring, salary brackets, and trending tech skills across hiring companies.
+            </p>
+          </div>
+        </div>
       </div>
 
       {error && (
-        <div className="p-sm bg-error-container/20 border border-error/30 dark:border-red-900/30 text-error dark:text-red-400 rounded-lg text-sm font-semibold">
+        <div className="p-4 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 rounded-xl text-xs font-semibold">
           {error}
         </div>
       )}
 
       {/* Main Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-md md:gap-lg">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6">
         
         {/* Trending Skills (Market Demand) */}
-        <div className="glass-panel border border-outline-variant/30 dark:border-zinc-800/80 rounded-xl p-lg space-y-md backdrop-blur-md bg-white/30 dark:bg-zinc-950/40">
-          <h3 className="text-base font-bold text-on-surface dark:text-zinc-150 flex items-center gap-xs">
-            <span className="material-symbols-outlined text-indigo-600 dark:text-cyan-400 text-xl">rocket_launch</span>
-            High-Density Sector Signals
-          </h3>
-          <p className="text-xs text-on-surface-variant dark:text-zinc-400 font-semibold">
-            Sectors with the highest density of active hiring spacecraft and YoY expansions.
+        <div className="glass-panel dark:bg-zinc-900 dark:border-zinc-800 border border-slate-200/80 rounded-2xl p-6 shadow-xs space-y-4">
+          <div className="flex items-center justify-between">
+            <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2 font-heading">
+              <span className="material-symbols-outlined text-emerald-600 dark:text-emerald-400 text-xl">trending_up</span>
+              Highest Demand Technologies
+            </h3>
+            <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
+              Active Job Posts
+            </span>
+          </div>
+
+          <p className="text-xs text-slate-500 dark:text-zinc-400">
+            Skills with the highest volume of postings and year-over-year tech job growth.
           </p>
 
-          <div className="space-y-sm">
-            {trends.map((item, idx) => (
-              <div key={idx} className="p-md rounded-lg border border-outline-variant/20 dark:border-zinc-800 bg-surface/50 dark:bg-zinc-850/40 space-y-sm animate-fade-in-up">
-                <div className="flex items-center justify-between">
-                  <span className="font-bold text-sm text-on-surface dark:text-zinc-200">{item.name || item}</span>
-                  <span className="text-xs text-indigo-600 dark:text-cyan-400 font-bold">
-                    {item.demandScore || (80 - idx * 5)}/100 Telemetry
-                  </span>
+          <div className="space-y-3">
+            {trends.map((item, idx) => {
+              const score = item.demandScore || (85 - idx * 5);
+              return (
+                <div key={idx} className="p-4 rounded-xl border border-slate-200/70 dark:border-zinc-800 bg-white/60 dark:bg-zinc-800/50 space-y-2 hover-lift">
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-xs text-slate-900 dark:text-white">{item.name || item}</span>
+                    <span className="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">
+                      {score}/100 Demand
+                    </span>
+                  </div>
+                  {/* Horizontal progress bar */}
+                  <div className="w-full bg-slate-100 dark:bg-zinc-700 h-2 rounded-full overflow-hidden">
+                    <div 
+                      className="bg-emerald-600 h-full rounded-full transition-all duration-700" 
+                      style={{ width: `${score}%` }}
+                    ></div>
+                  </div>
+                  <div className="flex justify-between text-[11px] text-slate-500 dark:text-zinc-400 font-medium">
+                    <span>YoY Growth: <strong className="text-slate-700 dark:text-zinc-300">+{item.growthRate || (15 - idx * 2)}%</strong></span>
+                    <span>Avg Band: <strong className="text-slate-700 dark:text-zinc-300">{item.salaryRange || '₹8-16 LPA'}</strong></span>
+                  </div>
                 </div>
-                {/* Horizontal progress bar */}
-                <div className="w-full bg-surface-variant/35 dark:bg-zinc-800 h-2 rounded-full overflow-hidden">
-                  <div 
-                    className="bg-indigo-600 dark:bg-cyan-500 h-full rounded-full transition-all duration-500" 
-                    style={{ width: `${item.demandScore || (80 - idx * 5)}%` }}
-                  ></div>
-                </div>
-                <div className="flex justify-between text-[10px] text-on-surface-variant dark:text-zinc-400 font-bold">
-                  <span>Growth: +{item.growthRate || (15 - idx * 2)}% YoY</span>
-                  <span>Docking Yield: {item.salaryRange || '₹6-12 LPA'}</span>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 
         {/* Emerging Skills (Growth/Future Projections) */}
-        <div className="glass-panel border border-outline-variant/30 dark:border-zinc-800/80 rounded-xl p-lg space-y-md backdrop-blur-md bg-white/30 dark:bg-zinc-950/40">
-          <h3 className="text-base font-bold text-on-surface dark:text-zinc-150 flex items-center gap-xs">
-            <span className="material-symbols-outlined text-indigo-600 dark:text-cyan-400 text-xl">stars</span>
-            Emerging Sectors (High Momentum)
-          </h3>
-          <p className="text-xs text-on-surface-variant dark:text-zinc-400 font-semibold">
-            Newly discovered star systems with rapid velocity shifts in tech domains.
+        <div className="glass-panel dark:bg-zinc-900 dark:border-zinc-800 border border-slate-200/80 rounded-2xl p-6 shadow-xs space-y-4">
+          <div className="flex items-center justify-between">
+            <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2 font-heading">
+              <span className="material-symbols-outlined text-blue-600 dark:text-blue-400 text-xl">auto_awesome</span>
+              Emerging High-Velocity Skills
+            </h3>
+            <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300">
+              Future Trajectory
+            </span>
+          </div>
+
+          <p className="text-xs text-slate-500 dark:text-zinc-400">
+            Rapidly growing capabilities in next-gen software engineering, cloud, and AI architectures.
           </p>
 
-          <div className="space-y-sm">
-            {emerging.map((item, idx) => (
-              <div key={idx} className="p-md rounded-lg border border-outline-variant/20 dark:border-zinc-800 bg-surface/50 dark:bg-zinc-850/40 space-y-sm animate-fade-in-up">
-                <div className="flex items-center justify-between">
-                  <span className="font-bold text-sm text-on-surface dark:text-zinc-200">{item.name || item}</span>
-                  <span className="text-xs text-purple-600 dark:text-fuchsia-400 font-bold">
-                    +{item.growthRate || (45 - idx * 8)}% Warp Speed
-                  </span>
+          <div className="space-y-3">
+            {emerging.map((item, idx) => {
+              const growth = item.growthRate || (48 - idx * 7);
+              return (
+                <div key={idx} className="p-4 rounded-xl border border-slate-200/70 dark:border-zinc-800 bg-white/60 dark:bg-zinc-800/50 space-y-2 hover-lift">
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-xs text-slate-900 dark:text-white">{item.name || item}</span>
+                    <span className="text-xs font-extrabold text-blue-600 dark:text-blue-400">
+                      +{growth}% Momentum
+                    </span>
+                  </div>
+                  {/* Horizontal progress bar */}
+                  <div className="w-full bg-slate-100 dark:bg-zinc-700 h-2 rounded-full overflow-hidden">
+                    <div 
+                      className="bg-blue-600 h-full rounded-full transition-all duration-700" 
+                      style={{ width: `${Math.min(growth * 2, 100)}%` }}
+                    ></div>
+                  </div>
+                  <div className="flex justify-between text-[11px] text-slate-500 dark:text-zinc-400 font-medium">
+                    <span>Adoption: <strong className="text-slate-700 dark:text-zinc-300">{item.adoptionRate || 'High-Growth'}</strong></span>
+                    <span>Domain: <strong className="text-slate-700 dark:text-zinc-300">{item.domain || 'Cloud & AI'}</strong></span>
+                  </div>
                 </div>
-                {/* Horizontal progress bar */}
-                <div className="w-full bg-surface-variant/35 dark:bg-zinc-800 h-2 rounded-full overflow-hidden">
-                  <div 
-                    className="bg-purple-600 dark:bg-fuchsia-500 h-full rounded-full transition-all duration-500" 
-                    style={{ width: `${item.growthRate || (45 - idx * 8)}%` }}
-                  ></div>
-                </div>
-                <div className="flex justify-between text-[10px] text-on-surface-variant dark:text-zinc-400 font-bold">
-                  <span>Discovery: {item.adoptionRate || 'Early-Stage'}</span>
-                  <span>Cosmic Sector: {item.domain || 'Generative AI'}</span>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 

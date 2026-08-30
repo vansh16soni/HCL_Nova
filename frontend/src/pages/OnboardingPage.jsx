@@ -143,77 +143,103 @@ export default function OnboardingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f4fbf4] dark:bg-[#05050f] text-on-background dark:text-zinc-100 flex flex-col justify-center items-center p-md md:p-lg relative overflow-y-auto transition-colors duration-500 animate-fade-in-up">
+    <div className="min-h-screen bg-slate-50 dark:bg-zinc-950 flex flex-col justify-center items-center p-4 md:p-8 relative overflow-y-auto font-sans transition-colors duration-200">
       {/* Background decorations */}
-      <div className="cosmic-background">
-        <div className="starfield">
-          <div className="star-group-1"></div>
-          <div className="star-group-2"></div>
-          <div className="star-group-3"></div>
-        </div>
-        <div className="cosmic-nebula-blue"></div>
-        <div className="cosmic-nebula-purple"></div>
-      </div>
+      <div className="absolute top-[10%] right-[10%] w-96 h-96 rounded-full bg-emerald-500/10 dark:bg-emerald-500/5 blur-3xl pointer-events-none"></div>
+      <div className="absolute bottom-[20%] left-[5%] w-96 h-96 rounded-full bg-blue-500/10 dark:bg-blue-500/5 blur-3xl pointer-events-none"></div>
 
-      <header className="w-full max-w-[720px] mx-auto text-center mb-md shrink-0 z-10">
-        <h1 className="font-display-lg text-3xl text-indigo-600 dark:text-cyan-400 font-bold flex justify-center items-center gap-xs">
-          <span className="material-symbols-outlined text-4xl" style={{ fontVariationSettings: "'FILL' 1" }}>rocket</span>
-          LearnWise AI
-        </h1>
+      <header className="w-full max-w-3xl mx-auto text-center mb-6 shrink-0">
+        <div className="inline-flex items-center gap-2 cursor-pointer mb-2" onClick={() => navigate('/dashboard')}>
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-emerald-400 flex items-center justify-center text-white shadow-xs">
+            <span className="material-symbols-outlined text-xl" style={{ fontVariationSettings: "'FILL' 1" }}>psychiatry</span>
+          </div>
+          <h1 className="text-xl font-bold text-slate-900 dark:text-white font-heading">
+            LearnWise <span className="text-emerald-600 dark:text-emerald-400">AI</span>
+          </h1>
+        </div>
+        <p className="text-xs text-slate-500 dark:text-zinc-400 font-medium">Adaptive Onboarding & Diagnostic Engine</p>
       </header>
 
-      <main className="w-full max-w-[720px] mx-auto z-10 flex-grow flex items-center">
-        <div className="glass-panel border border-outline-variant/30 dark:border-zinc-800/80 rounded-xl p-xl shadow-lg w-full flex flex-col gap-lg transition-colors backdrop-blur-md bg-white/30 dark:bg-zinc-950/40">
+      <main className="w-full max-w-3xl mx-auto z-10 flex-grow flex items-center">
+        <div className="glass-panel dark:bg-zinc-900 dark:border-zinc-800 border border-slate-200/80 rounded-2xl p-6 md:p-8 shadow-sm w-full flex flex-col gap-6">
           
-          {/* Progress Indicator */}
-          <div className="flex items-center justify-between relative mb-md">
-            <div className="absolute left-0 top-1/2 -translate-y-1/2 w-full h-1 bg-surface-variant/30 dark:bg-zinc-800/80 rounded-full -z-10"></div>
+          {/* Progress Stepper */}
+          <div className="flex items-center justify-between relative mb-2">
+            <div className="absolute left-0 top-1/2 -translate-y-1/2 w-full h-1 bg-slate-200 dark:bg-zinc-800 rounded-full -z-10"></div>
             <div 
-              className="absolute left-0 top-1/2 -translate-y-1/2 h-1 bg-indigo-600 dark:bg-cyan-500 rounded-full -z-10 transition-all duration-500"
+              className="absolute left-0 top-1/2 -translate-y-1/2 h-1 bg-emerald-500 rounded-full -z-10 transition-all duration-500"
               style={{ width: `${(step - 1) * 33.3}%` }}
             ></div>
             
-            {[1, 2, 3, 4].map((num) => (
-              <div key={num} className="flex flex-col items-center gap-sm">
+            {[
+              { num: 1, label: 'Goal' },
+              { num: 2, label: 'Constraints' },
+              { num: 3, label: 'Assessment' },
+              { num: 4, label: 'Universe' }
+            ].map(({ num, label }) => (
+              <div key={num} className="flex flex-col items-center gap-1">
                 <div 
-                  className={`w-8 h-8 rounded-full flex items-center justify-center font-semibold text-sm transition-all duration-300 ${
+                  className={`w-8 h-8 rounded-xl flex items-center justify-center font-bold text-xs transition-all duration-300 ${
                     step >= num 
-                      ? 'bg-indigo-600 dark:bg-cyan-600 text-white shadow-md ring-4 ring-indigo-500/20 dark:ring-cyan-500/20' 
-                      : 'bg-surface-variant dark:bg-zinc-850 text-on-surface-variant dark:text-zinc-500'
+                      ? 'bg-emerald-600 text-white shadow-xs ring-4 ring-emerald-500/10' 
+                      : 'bg-white dark:bg-zinc-800 text-slate-400 dark:text-zinc-500 border border-slate-200 dark:border-zinc-700'
                   }`}
                 >
-                  {step > num ? <span className="material-symbols-outlined text-sm font-bold">check</span> : num}
+                  {step > num ? <span className="material-symbols-outlined text-sm font-black">check</span> : num}
                 </div>
+                <span className={`text-[10px] font-semibold ${step >= num ? 'text-emerald-700 dark:text-emerald-300' : 'text-slate-400 dark:text-zinc-500'}`}>
+                  {label}
+                </span>
               </div>
             ))}
           </div>
 
           {error && (
-            <div className="p-sm bg-error-container/20 border border-error/30 dark:border-red-900/30 text-error dark:text-red-400 rounded-lg text-sm font-semibold">
+            <div className="p-4 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 rounded-xl text-xs font-semibold">
               {error}
             </div>
           )}
 
           {/* STEP 1: Capture Goal */}
           {step === 1 && (
-            <div className="flex flex-col gap-md animate-in fade-in slide-in-from-bottom-2 duration-300">
+            <div className="flex flex-col gap-4 animate-fade-in">
               <div>
-                <h2 className="text-2xl font-bold text-on-background dark:text-zinc-50 mb-xs">Welcome! What is your ultimate career goal?</h2>
-                <p className="text-on-surface-variant dark:text-zinc-400 text-sm">We will reason backwards from your target job to build the optimal curriculum path.</p>
+                <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-1 font-heading">What is your target career ambition?</h2>
+                <p className="text-slate-500 dark:text-zinc-400 text-xs">We reverse-engineer from enterprise industry job expectations to build your custom milestone roadmap.</p>
               </div>
-              <div className="flex flex-col gap-sm">
+
+              {/* Sample Target Roles Pills */}
+              <div className="flex flex-wrap gap-1.5">
+                {[
+                  "Full-Stack Web Developer",
+                  "AI & Machine Learning Specialist",
+                  "Cloud Infrastructure & DevOps",
+                  "Data Analyst & Visualization"
+                ].map((preset, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setGoal(`I want to become a ${preset} in 6 months with hands-on projects.`)}
+                    className="text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800 hover:bg-emerald-50 dark:hover:bg-emerald-950 text-slate-700 dark:text-zinc-300 hover:text-emerald-700 dark:hover:text-emerald-300 border border-slate-200 dark:border-zinc-700 transition cursor-pointer"
+                  >
+                    + {preset}
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex flex-col gap-3">
                 <textarea
-                  className="w-full h-32 rounded-lg border border-outline-variant dark:border-zinc-700 bg-white/50 dark:bg-zinc-800/50 text-on-background dark:text-zinc-100 p-md focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:focus:ring-cyan-500 focus:border-transparent font-medium resize-none"
-                  placeholder="e.g., 'I want to become a Data Scientist in 6 months. I have basic math knowledge but no coding experience.'"
+                  className="w-full h-32 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white/70 dark:bg-zinc-800/80 p-3.5 focus:bg-white dark:focus:bg-zinc-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-xs text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 resize-none transition"
+                  placeholder="e.g., 'I want to become a Full-Stack Developer in 6 months. I have basic HTML/CSS knowledge and want to learn React, Node APIs, and SQL.'"
                   value={goal}
                   onChange={(e) => setGoal(e.target.value)}
                 />
                 <button
                   onClick={handleGoalSubmit}
                   disabled={loading || !goal.trim()}
-                  className="bg-indigo-600 hover:bg-indigo-500 dark:bg-cyan-600 dark:hover:bg-cyan-500 text-white font-semibold py-3 px-lg rounded-lg shadow-md self-end flex items-center gap-xs transition disabled:opacity-50"
+                  className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-6 rounded-xl shadow-xs self-end flex items-center gap-2 transition disabled:opacity-50 text-xs cursor-pointer"
                 >
-                  {loading ? 'Analyzing Vector...' : 'Next'}
+                  {loading ? 'Deconstructing Goal...' : 'Next Step'}
                   <span className="material-symbols-outlined text-sm">arrow_forward</span>
                 </button>
               </div>
@@ -222,39 +248,39 @@ export default function OnboardingPage() {
 
           {/* STEP 2: Clarifying Questions */}
           {step === 2 && (
-            <div className="flex flex-col gap-md animate-in fade-in slide-in-from-bottom-2 duration-300">
+            <div className="flex flex-col gap-4 animate-fade-in">
               <div>
-                <h2 className="text-2xl font-bold text-on-background dark:text-zinc-50 mb-xs">A few clarifying questions</h2>
-                <p className="text-on-surface-variant dark:text-zinc-400 text-sm">We detected your target role is <span className="text-primary dark:text-emerald-400 font-bold">{targetJob}</span>. Let's customize your roadmap constraints.</p>
+                <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-1 font-heading">Roadmap Constraints & Parameters</h2>
+                <p className="text-slate-500 dark:text-zinc-400 text-xs">Target Role Detected: <strong className="text-emerald-600 dark:text-emerald-400">{targetJob}</strong>. Let's calibrate your timeframe.</p>
               </div>
               
-              <div className="flex flex-col gap-md">
+              <div className="flex flex-col gap-3">
                 {questions.map((q) => (
-                  <div key={q.id} className="flex flex-col gap-xs p-md bg-surface/50 dark:bg-zinc-800/40 rounded-lg border border-surface-variant/40 dark:border-zinc-800 hover:border-primary/20 dark:hover:border-emerald-500/40 transition">
-                    <label className="font-semibold text-sm text-on-surface dark:text-zinc-200">{q.question}</label>
+                  <div key={q.id} className="flex flex-col gap-1.5 p-4 bg-slate-50/70 dark:bg-zinc-800/50 rounded-xl border border-slate-200/70 dark:border-zinc-700/60">
+                    <label className="font-bold text-xs text-slate-800 dark:text-zinc-200">{q.question}</label>
                     <input
                       type="text"
-                      className="w-full mt-sm rounded-lg border border-outline-variant dark:border-zinc-700 bg-white dark:bg-zinc-800 text-on-background dark:text-zinc-100 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-emerald-500 focus:border-transparent transition"
-                      placeholder="Type your answer here..."
+                      className="w-full rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition"
+                      placeholder="Type your response..."
                       value={answers[q.id] || ''}
                       onChange={(e) => setAnswers({ ...answers, [q.id]: e.target.value })}
                     />
                   </div>
                 ))}
 
-                <div className="flex justify-between items-center mt-md border-t border-surface-variant/30 dark:border-zinc-800/80 pt-md">
+                <div className="flex justify-between items-center mt-2 border-t border-slate-200/80 dark:border-zinc-800 pt-4">
                   <button
                     onClick={() => setStep(1)}
-                    className="text-on-surface-variant dark:text-zinc-400 hover:underline font-semibold"
+                    className="text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 text-xs font-semibold"
                   >
                     Back
                   </button>
                   <button
                     onClick={handleClarifySubmit}
                     disabled={loading}
-                    className="bg-primary dark:bg-emerald-600 text-on-primary dark:text-white hover:bg-primary-container dark:hover:bg-emerald-500 hover:text-on-primary-container dark:hover:text-white font-semibold py-2.5 px-lg rounded-lg shadow-md flex items-center gap-xs transition disabled:opacity-50"
+                    className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-6 rounded-xl shadow-xs flex items-center gap-2 transition disabled:opacity-50 text-xs cursor-pointer"
                   >
-                    {loading ? 'Saving Answers...' : 'Proceed to Skill Assessment'}
+                    {loading ? 'Saving Calibration...' : 'Proceed to Diagnostic Quiz'}
                     <span className="material-symbols-outlined text-sm">arrow_forward</span>
                   </button>
                 </div>
@@ -264,42 +290,49 @@ export default function OnboardingPage() {
 
           {/* STEP 3: Skill Assessment Quiz */}
           {step === 3 && (
-            <div className="flex flex-col gap-md animate-in fade-in slide-in-from-bottom-2 duration-300">
+            <div className="flex flex-col gap-4 animate-fade-in">
               {quizResult ? (
-                <div className="text-center py-xl space-y-md animate-in zoom-in-95 duration-300">
-                  <span className="material-symbols-outlined text-primary dark:text-emerald-400 text-6xl">verified</span>
-                  <h2 className="text-2xl font-bold text-on-background dark:text-zinc-50">Assessment Complete!</h2>
-                  <p className="text-on-surface-variant dark:text-zinc-400 text-lg">
-                    You scored <span className="text-primary dark:text-emerald-400 font-bold">{quizResult.score}/{quizResult.total}</span>.
+                <div className="text-center py-8 space-y-3 animate-fade-in">
+                  <div className="w-14 h-14 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto shadow-xs">
+                    <span className="material-symbols-outlined text-3xl">verified</span>
+                  </div>
+                  <h2 className="text-xl font-bold text-slate-900 dark:text-white font-heading">Diagnostic Assessment Complete!</h2>
+                  <p className="text-slate-600 dark:text-zinc-400 text-sm">
+                    Baseline Score: <strong className="text-emerald-600 dark:text-emerald-400">{quizResult.score} / {quizResult.total}</strong>
                   </p>
-                  <div className="p-md rounded-lg bg-primary-container/10 border border-primary/20 dark:border-emerald-500/20 max-w-sm mx-auto text-sm text-primary dark:text-emerald-400 font-semibold">
-                    We graded your skills and initialized your gap dashboard. Adapting path...
+                  <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 max-w-sm mx-auto text-xs text-emerald-800 dark:text-emerald-300 font-medium">
+                    Skills scored & mapped to knowledge graph. Generating personalized path...
                   </div>
                 </div>
               ) : (
                 <>
-                  <div>
-                    <h2 className="text-2xl font-bold text-on-background dark:text-zinc-50 mb-xs">AI Skill Diagnosis</h2>
-                    <p className="text-on-surface-variant dark:text-zinc-400 text-sm">Question {currentQuizIdx + 1} of {quiz.length}. Let's test your baseline competency.</p>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-0.5 font-heading">Baseline Diagnostic Quiz</h2>
+                      <p className="text-slate-500 dark:text-zinc-400 text-xs">Question {currentQuizIdx + 1} of {quiz.length || 1}</p>
+                    </div>
+                    <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                      Step 3/4
+                    </span>
                   </div>
 
                   {quiz.length > 0 && (
-                    <div className="p-lg bg-surface/50 dark:bg-zinc-800/40 border border-surface-variant/40 dark:border-zinc-800 rounded-xl space-y-md">
-                      <h3 className="text-lg font-bold text-on-surface dark:text-zinc-150">{quiz[currentQuizIdx].question}</h3>
-                      <div className="grid grid-cols-1 gap-sm">
+                    <div className="p-5 bg-slate-50/70 dark:bg-zinc-800/50 border border-slate-200/70 dark:border-zinc-700/60 rounded-2xl space-y-3">
+                      <h3 className="text-sm font-bold text-slate-900 dark:text-white">{quiz[currentQuizIdx].question}</h3>
+                      <div className="grid grid-cols-1 gap-2">
                         {quiz[currentQuizIdx].options.map((opt, oIdx) => (
                           <button
                             key={oIdx}
                             onClick={() => handleQuizAnswer(currentQuizIdx, oIdx)}
-                            className={`w-full text-left p-md rounded-lg border transition font-medium flex items-center justify-between ${
+                            className={`w-full text-left p-3 rounded-xl border text-xs font-medium transition flex items-center justify-between cursor-pointer ${
                               quizAnswers[currentQuizIdx] === oIdx
-                                ? 'bg-primary-container/15 dark:bg-emerald-500/10 border-primary dark:border-emerald-500 text-primary dark:text-emerald-400'
-                                : 'bg-white dark:bg-zinc-800 border-outline-variant dark:border-zinc-700 text-on-surface dark:text-zinc-200 hover:bg-surface-container-high dark:hover:bg-zinc-700/50'
+                                ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-500 text-emerald-800 dark:text-emerald-200 font-bold ring-2 ring-emerald-500/20'
+                                : 'bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-700 text-slate-800 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-800'
                             }`}
                           >
                             <span>{opt}</span>
                             {quizAnswers[currentQuizIdx] === oIdx && (
-                              <span className="material-symbols-outlined text-[18px]">check_circle</span>
+                              <span className="material-symbols-outlined text-emerald-600 dark:text-emerald-400 text-base">check_circle</span>
                             )}
                           </button>
                         ))}
@@ -307,25 +340,25 @@ export default function OnboardingPage() {
                     </div>
                   )}
 
-                  <div className="flex justify-between items-center mt-md border-t border-surface-variant/30 dark:border-zinc-800/80 pt-md">
+                  <div className="flex justify-between items-center mt-2 border-t border-slate-200/80 dark:border-zinc-800 pt-4">
                     <button
                       onClick={() => setCurrentQuizIdx(prev => Math.max(0, prev - 1))}
                       disabled={currentQuizIdx === 0}
-                      className="text-on-surface-variant dark:text-zinc-400 hover:underline font-semibold disabled:opacity-30"
+                      className="text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 text-xs font-semibold disabled:opacity-30 cursor-pointer"
                     >
-                      Previous Question
+                      Previous
                     </button>
                     
                     {currentQuizIdx < quiz.length - 1 ? (
                       <button
                         onClick={() => {
                           if (quizAnswers[currentQuizIdx] === undefined) {
-                            alert('Please select an option before moving forward.');
+                            alert('Please choose an answer to proceed.');
                             return;
                           }
                           setCurrentQuizIdx(prev => prev + 1);
                         }}
-                        className="bg-primary dark:bg-emerald-600 text-on-primary dark:text-white hover:bg-primary-container dark:hover:bg-emerald-500 hover:text-on-primary-container dark:hover:text-white font-semibold py-2 px-lg rounded-lg transition"
+                        className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-5 rounded-xl text-xs transition cursor-pointer"
                       >
                         Next Question
                       </button>
@@ -333,9 +366,9 @@ export default function OnboardingPage() {
                       <button
                         onClick={handleQuizSubmit}
                         disabled={loading}
-                        className="bg-primary-container dark:bg-emerald-600 text-on-primary-container dark:text-white hover:bg-primary-container/95 dark:hover:bg-emerald-500/90 font-semibold py-2.5 px-lg rounded-lg shadow-md flex items-center gap-xs transition disabled:opacity-50"
+                        className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-6 rounded-xl shadow-xs flex items-center gap-2 transition disabled:opacity-50 text-xs cursor-pointer"
                       >
-                        {loading ? 'Submitting...' : 'Submit Answers'}
+                        {loading ? 'Grading Answers...' : 'Submit Diagnostic'}
                         <span className="material-symbols-outlined text-sm">done_all</span>
                       </button>
                     )}
@@ -347,17 +380,17 @@ export default function OnboardingPage() {
 
           {/* STEP 4: Choose Preferences */}
           {step === 4 && (
-            <div className="flex flex-col gap-md animate-in fade-in slide-in-from-bottom-2 duration-300">
+            <div className="flex flex-col gap-4 animate-fade-in">
               <div>
-                <h2 className="text-2xl font-bold text-on-background dark:text-zinc-50 mb-xs">Select Learning Universe</h2>
-                <p className="text-on-surface-variant dark:text-zinc-400 text-sm">Choose a pedagogy and define study hours to build your topologically ordered roadmap.</p>
+                <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-1 font-heading">Select Pedagogical Learning Universe</h2>
+                <p className="text-slate-500 dark:text-zinc-400 text-xs">Choose the curriculum teaching style and weekly time commitment.</p>
               </div>
 
-              {/* Study Hours */}
-              <div className="flex flex-col gap-sm p-lg bg-surface/50 dark:bg-zinc-800/40 rounded-lg border border-surface-variant/50 dark:border-zinc-800 hover:border-primary/20 dark:hover:border-emerald-500/40 transition-colors">
-                <div className="flex justify-between items-center mb-xs">
-                  <label className="font-semibold text-sm text-on-surface dark:text-zinc-200">Weekly Study Commitment</label>
-                  <span className="font-bold text-primary dark:text-emerald-400 text-lg">{weeklyHours} h / week</span>
+              {/* Study Hours Slider */}
+              <div className="flex flex-col gap-2 p-4 bg-slate-50/70 dark:bg-zinc-800/50 rounded-xl border border-slate-200/70 dark:border-zinc-700/60">
+                <div className="flex justify-between items-center">
+                  <label className="font-bold text-xs text-slate-800 dark:text-zinc-200 uppercase tracking-wider">Weekly Commitment</label>
+                  <span className="font-extrabold text-emerald-600 dark:text-emerald-400 text-sm font-heading">{weeklyHours} hrs / week</span>
                 </div>
                 <input 
                   type="range" 
@@ -365,18 +398,19 @@ export default function OnboardingPage() {
                   max="40" 
                   value={weeklyHours} 
                   onChange={(e) => setWeeklyHours(parseInt(e.target.value, 10))}
-                  className="w-full accent-primary dark:accent-emerald-500 cursor-pointer"
+                  className="w-full accent-emerald-600 cursor-pointer"
                 />
-                <div className="flex justify-between text-xs text-outline dark:text-zinc-500 font-semibold">
-                  <span>1 hour</span>
-                  <span>40 hours</span>
+                <div className="flex justify-between text-[10px] text-slate-400 dark:text-zinc-500 font-medium">
+                  <span>Casual (2-5h)</span>
+                  <span>Moderate (10-15h)</span>
+                  <span>Intensive (30-40h)</span>
                 </div>
               </div>
 
-              {/* Learning Universes */}
-              <div className="flex flex-col gap-sm p-lg bg-surface/50 dark:bg-zinc-800/40 rounded-lg border border-surface-variant/50 dark:border-zinc-800 hover:border-primary/20 dark:hover:border-emerald-500/40 transition-colors">
-                <label className="font-semibold text-sm text-on-surface dark:text-zinc-200 mb-xs">Choose Learning Style Approach</label>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-md">
+              {/* Learning Universe Cards */}
+              <div className="flex flex-col gap-2 p-4 bg-slate-50/70 dark:bg-zinc-800/50 rounded-xl border border-slate-200/70 dark:border-zinc-700/60">
+                <label className="font-bold text-xs text-slate-800 dark:text-zinc-200 uppercase tracking-wider mb-1">Teaching Methodology</label>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   {/* Theory First */}
                   <label className="cursor-pointer">
                     <input 
@@ -387,12 +421,14 @@ export default function OnboardingPage() {
                       onChange={() => setLearningStyle('theory-first')}
                       className="sr-only"
                     />
-                    <div className={`border rounded-lg p-md flex flex-col items-center gap-sm transition-all text-center h-full ${
-                      learningStyle === 'theory-first' ? 'border-primary bg-primary-container/10 dark:border-emerald-500 dark:bg-emerald-500/10' : 'border-surface-variant dark:border-zinc-700 hover:bg-surface-container dark:hover:bg-zinc-800'
+                    <div className={`border rounded-xl p-4 flex flex-col items-center gap-2 transition-all text-center h-full ${
+                      learningStyle === 'theory-first' 
+                        ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 font-bold ring-2 ring-emerald-500/20' 
+                        : 'border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800'
                     }`}>
-                      <span className="material-symbols-outlined text-3xl text-primary dark:text-emerald-400">menu_book</span>
-                      <span className="font-semibold text-sm dark:text-zinc-250">Theory-First</span>
-                      <span className="text-xs text-on-surface-variant dark:text-zinc-400">Focuses on fundamentals, proofs, and comprehensive notes.</span>
+                      <span className="material-symbols-outlined text-2xl text-emerald-600 dark:text-emerald-400">menu_book</span>
+                      <span className="font-bold text-xs">Theory-First</span>
+                      <span className="text-[11px] text-slate-500 dark:text-zinc-400 leading-snug">Deep mathematical foundations and comprehensive lecture sequences.</span>
                     </div>
                   </label>
                   
@@ -406,12 +442,14 @@ export default function OnboardingPage() {
                       onChange={() => setLearningStyle('project-based')}
                       className="sr-only"
                     />
-                    <div className={`border rounded-lg p-md flex flex-col items-center gap-sm transition-all text-center h-full ${
-                      learningStyle === 'project-based' ? 'border-secondary bg-secondary/10 dark:border-blue-500 dark:bg-blue-500/10' : 'border-surface-variant dark:border-zinc-700 hover:bg-surface-container dark:hover:bg-zinc-800'
+                    <div className={`border rounded-xl p-4 flex flex-col items-center gap-2 transition-all text-center h-full ${
+                      learningStyle === 'project-based' 
+                        ? 'border-blue-500 bg-blue-50 dark:bg-blue-950/60 text-blue-800 dark:text-blue-200 font-bold ring-2 ring-blue-500/20' 
+                        : 'border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800'
                     }`}>
-                      <span className="material-symbols-outlined text-3xl text-secondary dark:text-blue-400">construction</span>
-                      <span className="font-semibold text-sm dark:text-zinc-250">Project-Based</span>
-                      <span className="text-xs text-on-surface-variant dark:text-zinc-400">Learn by constructing modules, full-stack tools, and portfolios.</span>
+                      <span className="material-symbols-outlined text-2xl text-blue-600 dark:text-blue-400">construction</span>
+                      <span className="font-bold text-xs">Project-Based</span>
+                      <span className="text-[11px] text-slate-500 dark:text-zinc-400 leading-snug">Portfolio development, coding deliverables, and real-world tools.</span>
                     </div>
                   </label>
 
@@ -425,31 +463,33 @@ export default function OnboardingPage() {
                       onChange={() => setLearningStyle('career-focused')}
                       className="sr-only"
                     />
-                    <div className={`border rounded-lg p-md flex flex-col items-center gap-sm transition-all text-center h-full ${
-                      learningStyle === 'career-focused' ? 'border-tertiary bg-tertiary/10 dark:border-purple-500 dark:bg-purple-500/10' : 'border-surface-variant dark:border-zinc-700 hover:bg-surface-container dark:hover:bg-zinc-800'
+                    <div className={`border rounded-xl p-4 flex flex-col items-center gap-2 transition-all text-center h-full ${
+                      learningStyle === 'career-focused' 
+                        ? 'border-purple-500 bg-purple-50 dark:bg-purple-950/60 text-purple-800 dark:text-purple-200 font-bold ring-2 ring-purple-500/20' 
+                        : 'border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800'
                     }`}>
-                      <span className="material-symbols-outlined text-3xl text-tertiary dark:text-purple-400">work</span>
-                      <span className="font-semibold text-sm dark:text-zinc-250">Career-Focused</span>
-                      <span className="text-xs text-on-surface-variant dark:text-zinc-400">Skips non-essential skills to focus heavily on placement needs.</span>
+                      <span className="material-symbols-outlined text-2xl text-purple-600 dark:text-purple-400">work</span>
+                      <span className="font-bold text-xs">Career-Focused</span>
+                      <span className="text-[11px] text-slate-500 dark:text-zinc-400 leading-snug">Bypasses low-yield concepts to fast-track hiring readiness.</span>
                     </div>
                   </label>
                 </div>
               </div>
 
               {/* Action */}
-              <div className="flex justify-between items-center mt-md border-t border-surface-variant/30 dark:border-zinc-800/80 pt-md">
+              <div className="flex justify-between items-center mt-2 border-t border-slate-200/80 dark:border-zinc-800 pt-4">
                 <button
                   onClick={() => setStep(3)}
-                  className="text-on-surface-variant dark:text-zinc-400 hover:underline font-semibold"
+                  className="text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 text-xs font-semibold cursor-pointer"
                 >
                   Back
                 </button>
                 <button
                   onClick={handleFinalSubmit}
                   disabled={loading}
-                  className="bg-primary dark:bg-emerald-600 text-on-primary dark:text-white hover:bg-primary-container dark:hover:bg-emerald-500 hover:text-on-primary-container dark:hover:text-white font-semibold py-3 px-xl rounded-lg shadow-md flex items-center gap-sm transition disabled:opacity-50 animate-pulse"
+                  className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-7 rounded-xl shadow-md flex items-center gap-2 transition disabled:opacity-50 text-xs cursor-pointer"
                 >
-                  {loading ? 'Generating Roadmap...' : 'Generate Roadmap'}
+                  {loading ? 'Synthesizing Roadmap...' : 'Generate AI Learning Path'}
                   <span className="material-symbols-outlined text-sm">auto_awesome</span>
                 </button>
               </div>
