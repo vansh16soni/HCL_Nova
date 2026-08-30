@@ -68,3 +68,8 @@ walkthrough.md
 implementation_plan.md
 task.md
 guide.md
+
+# Zip Archives (Ignored)
+*.zip
+learnwise-ai.zip
+learnwise-ai*.zip

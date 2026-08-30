@@ -14,23 +14,55 @@ class DontLearnService {
     const recommendedSkills = await this.getRecommendedSkills(profile.targetJob);
     const currentSkills = profile.currentSkills.map((s) => s.name || s);
 
+    // Batch fetch skill nodes to avoid N+1 queries
+    const skillNodes = await SkillNode.find({ name: { $in: recommendedSkills } });
+    const skillNodesMap = {};
+    skillNodes.forEach(n => { skillNodesMap[n.name] = n; });
+
     const notNeeded = [];
     for (const skill of allSkills) {
       if (recommendedSkills.includes(skill)) continue;
       if (currentSkills.includes(skill)) continue;
-      if (await this.isPrerequisite(skill, recommendedSkills)) continue;
+      if (this.checkIsPrerequisite(skill, recommendedSkills, skillNodesMap)) continue;
       if (this.alignsWithGoal(skill, profile.targetJob)) continue;
       notNeeded.push(skill);
     }
 
     const recommendations = [];
     for (const skill of notNeeded) {
-      const reason = await this.generateSkipReason(skill, profile);
+      const reason = this.getQuickSkipReason(skill, profile);
       const alternative = this.suggestAlternative(skill, profile.targetJob);
       recommendations.push({ skill, reason, alternative, priority: this.calculatePriority(skill, profile) });
     }
 
     return recommendations.sort((a, b) => a.priority - b.priority);
+  }
+
+  checkIsPrerequisite(skill, recommendedSkills, skillNodesMap) {
+    for (const recSkill of recommendedSkills) {
+      const node = skillNodesMap[recSkill];
+      if (node && node.prerequisites && node.prerequisites.includes(skill)) return true;
+    }
+    return false;
+  }
+
+  getQuickSkipReason(skill, profile) {
+    const reasons = [];
+    if (profile.weeklyHours < 15) reasons.push(`Requires 50+ hours. Focus on high-impact core skills first.`);
+    if (profile.experienceLevel === 'beginner' && this.isAdvancedSkill(skill)) reasons.push(`Advanced topic. Build foundation in core concepts first.`);
+    const relevance = this.getStaticJobRelevance(skill, profile.targetJob);
+    if (relevance < 30) reasons.push(`Not commonly required for current ${profile.targetJob} standards.`);
+    if (reasons.length === 0) reasons.push(`Based on your goal, this is secondary and can be skipped.`);
+    return reasons.join(' ');
+  }
+
+  getStaticJobRelevance(skill, jobTitle) {
+    const relevanceMap = {
+      'Web Developer': { HTML: 95, CSS: 95, JavaScript: 98, React: 90, Vue: 50, Angular: 40, 'Node.js': 85, Express: 80, MongoDB: 70, PostgreSQL: 75, GraphQL: 50, TypeScript: 80 },
+      'Data Scientist': { Python: 98, R: 40, SQL: 90, Statistics: 95, 'Machine Learning': 92, 'Deep Learning': 70, NLP: 60, 'Computer Vision': 50, Tableau: 65, Excel: 60, Hadoop: 30, Spark: 65 },
+      'DevOps Engineer': { Linux: 98, Docker: 95, Kubernetes: 92, AWS: 90, Terraform: 85, CI_CD: 90, Prometheus: 75, Python: 70, Ansible: 60, Jenkins: 65 },
+    };
+    return (relevanceMap[jobTitle] && relevanceMap[jobTitle][skill]) || 20;
   }
 
   async getAllDomainSkills(jobTitle) {

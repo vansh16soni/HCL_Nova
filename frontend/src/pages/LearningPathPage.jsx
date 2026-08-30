@@ -30,20 +30,21 @@ export default function LearningPathPage() {
       if (active) {
         // Fetch detailed path details if needed, or set it directly
         // Fetch matching course catalog details to display titles
-        const dashboardRes = await API.getDashboard();
-        const coursesCatalog = dashboardRes.data.courses || [];
+        const dashboardRes = await API.getDashboard().catch(() => ({ data: { courses: [] } }));
+        const coursesCatalog = dashboardRes?.data?.courses || [];
         
         // Map courses in active path to catalog details
-        const mappedCourses = active.courses.map(pc => {
+        const mappedCourses = (active.courses || []).map(pc => {
+          const courseIdStr = pc?.courseId ? pc.courseId.toString() : '';
           const matched = coursesCatalog.find(c => 
-            (c._id && pc.courseId && c._id.toString() === pc.courseId.toString()) || 
-            c.id === pc.courseId
+            (c._id && courseIdStr && c._id.toString() === courseIdStr) || 
+            c.id === courseIdStr
           );
           return {
-            courseId: pc.courseId,
-            status: pc.status || 'pending',
-            order: pc.order,
-            title: matched?.title || `${pc.courseId.toString().replace('course-', '').replace(/-/g, ' ')} Fundamentals`,
+            courseId: pc?.courseId || 'module',
+            status: pc?.status || 'pending',
+            order: pc?.order || 1,
+            title: matched?.title || `${courseIdStr.replace('course-', '').replace(/-/g, ' ')} Fundamentals`,
             description: matched?.description || 'Learn core concepts, practical syntax, and hands-on exercises.',
             difficulty: matched?.difficulty || 'intermediate',
             estimatedHours: matched?.estimatedHours || 20,
@@ -53,7 +54,7 @@ export default function LearningPathPage() {
 
         setActivePath({
           ...active,
-          courses: mappedCourses.sort((a, b) => a.order - b.order)
+          courses: mappedCourses.sort((a, b) => (a.order || 0) - (b.order || 0))
         });
       } else {
         setError('No active roadmap found. Please complete onboarding to generate one.');

@@ -89,13 +89,19 @@ export default function DashboardPage() {
     );
   }
 
-  const { metrics, dontLearn, skills = [] } = data;
+  const metrics = data?.metrics || { overallProgress: 0, completedCourses: 0, totalCourses: 0, skillsLearned: 0, hoursSpent: 0, streak: 12 };
   const user = API.getUser();
-  const profile = data.profile || API.getProfileData();
+  const profile = data?.profile || API.getProfileData() || {};
+  const dontLearn = data?.dontLearn || [];
+  const skills = data?.skills || [];
 
   // Radar chart config using real skills
-  const radarLabels = skills.length > 0 ? skills.map(s => s.name) : ['Python', 'SQL', 'Stats', 'ML Basics', 'Data Viz'];
-  const currentSkillsData = skills.length > 0 ? skills.map(s => s.level) : [50, 40, 30, 20, 60];
+  const radarLabels = (data?.skillRadar?.labels && data.skillRadar.labels.length > 0)
+    ? data.skillRadar.labels
+    : (skills.length > 0 ? skills.map(s => s.name) : ['Python', 'SQL', 'Stats', 'ML Basics', 'Data Viz']);
+  const currentSkillsData = (data?.skillRadar?.currentSkills && data.skillRadar.currentSkills.length > 0)
+    ? data.skillRadar.currentSkills
+    : (skills.length > 0 ? skills.map(s => s.level) : [50, 40, 30, 20, 60]);
   const targetSkillsData = Array(radarLabels.length).fill(100);
 
   const radarData = {
