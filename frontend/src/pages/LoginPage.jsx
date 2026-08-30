@@ -19,8 +19,10 @@ export default function LoginPage() {
       const authData = res.data;
       API.setSession(authData.token, authData.user, authData.profile, authData.refreshToken);
       
-      // If onboarding is complete, go to dashboard, else onboarding
-      if (authData.profile && authData.profile.onboardingComplete) {
+      // Route admin directly to admin panel, regular users to dashboard or onboarding
+      if (authData.user && authData.user.role === 'admin') {
+        navigate('/admin');
+      } else if (authData.profile && authData.profile.onboardingComplete) {
         navigate('/dashboard');
       } else {
         navigate('/onboarding');
@@ -43,7 +45,9 @@ export default function LoginPage() {
       const authData = res.data;
       API.setSession(authData.token, authData.user, authData.profile, authData.refreshToken);
       
-      if (authData.profile && authData.profile.onboardingComplete) {
+      if (authData.user && authData.user.role === 'admin') {
+        navigate('/admin');
+      } else if (authData.profile && authData.profile.onboardingComplete) {
         navigate('/dashboard');
       } else {
         navigate('/onboarding');

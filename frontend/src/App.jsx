@@ -13,6 +13,7 @@ import SimulatorPage from './pages/SimulatorPage';
 import LearningDoctorPage from './pages/LearningDoctorPage';
 import SkillRadarPage from './pages/SkillRadarPage';
 import SettingsPage from './pages/SettingsPage';
+import AdminPage from './pages/AdminPage';
 
 export default function App() {
   return (
@@ -23,6 +24,9 @@ export default function App() {
           <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
+
+          {/* Admin Console (Protected & Outside Regular Dashboard Sidebar) */}
+          <Route path="/admin" element={<AdminPage />} />
 
           {/* Authenticated Onboarding (Outside sidebar) */}
           <Route path="/onboarding" element={<OnboardingPage />} />

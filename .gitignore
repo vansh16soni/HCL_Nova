@@ -2,15 +2,32 @@
 node_modules/
 jspm_packages/
 web_modules/
+backend/node_modules/
+frontend/node_modules/
 
-# Environment configurations
+# Environment configurations & Secrets (Ignored)
 .env
+.env*
+*.env
+**/.env
+**/.env.*
+backend/.env
+backend/.env.*
+frontend/.env
+frontend/.env.*
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
 config.env
 api_keys.json
+secrets/
+personal/
+personal_details/
+personal_details.*
+*.key
+*.pem
+credentials.json
 
 # Logs
 logs/
@@ -50,9 +67,3 @@ out/
 walkthrough.md
 implementation_plan.md
 task.md
-
-# Personal details
-personal/
-personal_details/
-personal_details.*
-secrets/

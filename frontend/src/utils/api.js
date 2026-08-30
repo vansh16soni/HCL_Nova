@@ -167,6 +167,31 @@ export const API = {
   getDontLearn: () => 
     request('/dontlearn/recommendations'),
 
+  // Admin APIs
+  getAdminUsers: () => 
+    request('/admin/users'),
+
+  getAdminUserDetail: (id) => 
+    request(`/admin/users/${id}`),
+
+  deleteAdminUser: (id) => 
+    request(`/admin/users/${id}`, { method: 'DELETE' }),
+
+  updateAdminUserRole: (id, role) => 
+    request(`/admin/users/${id}/role`, { method: 'PUT', body: JSON.stringify({ role }) }),
+
+  getAdminAnalytics: () => 
+    request('/admin/analytics'),
+
+  getAdminCourses: () => 
+    request('/admin/courses'),
+
+  addAdminCourse: (course) => 
+    request('/admin/courses', { method: 'POST', body: JSON.stringify(course) }),
+
+  deleteAdminCourse: (id) => 
+    request(`/admin/courses/${id}`, { method: 'DELETE' }),
+
   setSession,
   clearSession,
   getUser: () => {
