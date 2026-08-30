@@ -1,18 +1,15 @@
 {
-  "name": "learnwise-ai-monorepo",
+  "name": "learnwise-ai",
   "version": "1.0.0",
   "description": "LearnWise AI - AI-Powered Learning Mentor",
   "main": "backend/src/server.js",
   "scripts": {
-    "build": "npm --prefix frontend install && npm --prefix frontend run build && npm --prefix backend install",
+    "build": "node build.js",
     "start": "node backend/src/server.js",
-    "dev": "concurrently \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
-    "seed": "npm --prefix backend run seed"
+    "seed": "node backend/src/data/seed.js"
   },
   "engines": {
     "node": ">=18.0.0"
   },
-  "keywords": ["education", "ai", "learning", "mern"],
-  "author": "",
   "license": "ISC"
 }
